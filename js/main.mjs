@@ -10,6 +10,7 @@ import { initImportExport } from './import-export.mjs';
 import { openLastList } from './lists.mjs';
 import { initListsDialog } from './lists-dialog.mjs';
 import { initNotice } from './notice.mjs';
+import { initOffline } from './offline.mjs';
 import { hasSelection, initSelection, moveSelectionTo, toggleSelection } from './selection.mjs';
 import { change, getList, onChange } from './store.mjs';
 import { texts } from './texts.mjs';
@@ -64,3 +65,4 @@ await openLastList();
 // Everything worked: replace the help message with the app.
 byId('startup-help').remove();
 app.hidden = false;
+initOffline();
