@@ -4,7 +4,7 @@ A free and open source tier list web app, with no account and no ads.
 Everything stays in your browser.
 
 > **Work in progress.** So far: custom tiers, images (with optional framing), text items, drag and drop,
-> automatic saving and several lists.
+> automatic saving, several lists, export and import.
 
 ## Run it locally
 
@@ -17,6 +17,17 @@ python -m http.server
 
 Then open <http://localhost:8000>. Opening `index.html` by double-clicking it does not work,
 because browsers block JavaScript modules in that mode.
+
+## Move or back up your lists
+
+Lists are stored by your browser, separately for each browser and each address. The online version and
+a local copy therefore do not share their lists. To move a list, or to keep a backup:
+
+1. Open the list and choose **Export**. You get a `.tierlist` file with the list and its original images.
+2. In the other browser or address, open **My lists** and choose **Import a list**, or drop the file on the page.
+
+Importing always creates a new list, and never changes the ones you have.
+The file is an ordinary zip, described in [docs/format.md](docs/format.md).
 
 ## Independent project
 

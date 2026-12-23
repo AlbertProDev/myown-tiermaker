@@ -58,6 +58,18 @@ export function createList(title) {
   };
 }
 
+// Builds a list from its content, for imports. Here, each zone holds whole items instead of ids.
+export function buildList({ title, tileShape, imageFit, tiers, unranked }) {
+  const empty = {
+    ...createList(title),
+    tileShape,
+    imageFit,
+    tiers: tiers.map(({ name, color }) => newTier(name, color)),
+  };
+  const ranked = tiers.reduce((list, { items }, index) => addItems(list, items, list.tiers[index].id), empty);
+  return addItems(ranked, unranked);
+}
+
 // The copy refers to the same image files, which are only stored once.
 export function copyList(list, title) {
   return { ...list, id: newId(), title };

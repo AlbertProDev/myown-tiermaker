@@ -43,6 +43,7 @@
       <div class="list-bar">
         <input id="list-title" class="field list-title" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" data-label="listTitle" data-placeholder="untitled">
         <button id="open-lists" class="button" type="button" data-text="myLists"></button>
+        <button id="export-list" class="button" type="button" data-text="exportList"></button>
       </div>
       <div class="display-options">
         <label class="labelled">
@@ -146,7 +147,12 @@
     <dialog id="lists-dialog" class="dialog dialog-wide" aria-labelledby="lists-dialog-title" tabindex="-1">
       <div class="dialog-content">
         <h2 id="lists-dialog-title" data-text="myLists"></h2>
-        <button id="new-list" class="button button-primary" type="button" data-text="newList"></button>
+        <div class="button-row">
+          <button id="new-list" class="button button-primary" type="button" data-text="newList"></button>
+          <button id="import-list" class="button" type="button" data-text="importList"></button>
+        </div>
+        <!-- No "accept": phones do not know .tierlist files, and would not let them be chosen. -->
+        <input id="import-input" type="file" multiple hidden>
         <ul id="lists" class="lists"></ul>
         <p id="storage-note" class="hint"></p>
         <form method="dialog">

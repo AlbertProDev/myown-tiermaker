@@ -33,7 +33,34 @@ export const texts = {
   storageFailed: (reason) => `Not saved: the browser refused to store your list. Keep this page open and try again. (${reason})`,
   loadFailed: (reason) => `Your saved lists could not be opened, so changes may not be saved. Reload the page to try again. If you are browsing privately, use a normal window. (${reason})`,
   storageProtected: 'Your lists are stored on this device, in this browser only. The browser has agreed to keep them.',
-  storageNotProtected: 'Your lists are stored on this device, in this browser only. The browser may delete them if the device runs out of space.',
+  storageNotProtected: 'Your lists are stored on this device, in this browser only. The browser may delete them if the device runs out of space, so export the ones you want to keep safe.',
+
+  // .tierlist files
+  exportList: 'Export',
+  exporting: 'Preparing the file…',
+  exported: (fileName) => `Exported to “${fileName}”, with the original images.`,
+  exportFailed: (reason) => `This list was not exported: ${reason}`,
+  importList: 'Import a list',
+  importing: (fileName) => `Checking “${fileName}”…`,
+  importingImages: (fileName, index, total) => `Checking “${fileName}”: image ${index} of ${total}`,
+  imported: (titles) => `Imported as ${titles.length === 1 ? 'a new list' : 'new lists'}: ${titles.join(', ')}`,
+  importFailed: (fileName, reason) => `“${fileName}” was not imported: ${reason} Your lists have not changed.`,
+  fileErrors: {
+    notZip: () => 'it is not a .tierlist file.',
+    damaged: () => 'the file is damaged, incomplete or protected by a password.',
+    noDescription: () => 'it does not contain a tier list (there is no tierlist.json inside).',
+    invalidJson: () => 'its tierlist.json is not valid JSON.',
+    unknownFormat: () => 'its tierlist.json was not made for MyOwn-TierMaker.',
+    tooRecent: () => 'it comes from a newer version of the app. Reload this page to update, then try again.',
+    invalidContent: (where) => `its tierlist.json contains an invalid value (${where}).`,
+    missingImage: (name) => `an image is missing (${name}).`,
+    invalidImage: (name) => `an image is damaged, too big or of a type the app does not accept (${name}).`,
+    tooManyItems: (limit) => `it has too many items (the limit is ${limit}).`,
+    tooManyFiles: (limit) => `it contains too many files (the limit is ${limit}).`,
+    tooBig: () => 'it is too big (the limit is 1 GB, once unpacked).',
+    noSpace: () => 'there is not enough space left for this site.',
+    unexpected: (name) => `something unexpected happened (${name}).`,
+  },
 
   // Tiers
   addTier: 'Add tier',
@@ -61,7 +88,7 @@ export const texts = {
   imagesAdded: (count) => `${count} images added`,
   imagesSkipped: (names) => {
     const shown = names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '');
-    return `Not added, because the app cannot read them as images: ${shown}. It accepts PNG, JPEG, GIF, WebP, AVIF and BMP files.`;
+    return `Not added, because the app cannot read them as images: ${shown}. It accepts PNG, JPEG, GIF, WebP, AVIF and BMP files, up to 100 MB each.`;
   },
   close: 'Close',
 

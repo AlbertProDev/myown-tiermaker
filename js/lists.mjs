@@ -55,6 +55,18 @@ export function duplicateList(id) {
   });
 }
 
+// Adds a list that comes from a file, and opens it. An import never touches the existing lists.
+// read() must check the whole file before returning { list, images }: if it fails, nothing has changed.
+export function importList(read) {
+  return runInOrder(async () => {
+    const { list, images } = await read();
+    await saveNow();
+    await storage.saveList(list, (imageId) => images.find((image) => image.id === imageId));
+    await showAndRemember(await storage.loadList(list.id));
+    return list;
+  });
+}
+
 export function deleteList(id) {
   return runInOrder(async () => {
     const isCurrent = id === getList().id;

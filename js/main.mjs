@@ -6,6 +6,7 @@ import { initCropDialog } from './crop-dialog.mjs';
 import { initDisplayOptions } from './display-options.mjs';
 import { announce, byId, fillTexts } from './dom.mjs';
 import { addItems, addTier, newTextItem } from './list.mjs';
+import { initImportExport } from './import-export.mjs';
 import { openLastList } from './lists.mjs';
 import { initListsDialog } from './lists-dialog.mjs';
 import { initNotice } from './notice.mjs';
@@ -28,6 +29,7 @@ initNotice();
 initAutosave();
 initListsDialog();
 initAddImages();
+initImportExport();
 render(getList());
 
 byId('add-tier').addEventListener('click', () => {

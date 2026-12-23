@@ -6,6 +6,8 @@
 const THUMBNAIL_SHORT_SIDE = 288;
 const THUMBNAIL_LONG_SIDE = 1024;
 
+const MAX_FILE_SIZE = 100 * 1024 ** 2; // 100 MB
+
 // The types the app accepts. SVG is left out on purpose: it is a document that can hold scripts.
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif', 'image/bmp'];
 
@@ -26,6 +28,7 @@ export async function detectImageType(blob) {
 
 // Returns the untouched original, its size and its thumbnail, or throws if the file is not a readable image.
 export async function readImage(file) {
+  if (file.size > MAX_FILE_SIZE) throw new Error('Image file too big');
   const type = await detectImageType(file);
   if (!type) throw new Error('Not a supported image');
   // Same bytes, but labelled with the real type.

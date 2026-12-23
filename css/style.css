@@ -488,6 +488,7 @@ button:disabled {
 
 .notice p {
   min-width: 0;
+  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 

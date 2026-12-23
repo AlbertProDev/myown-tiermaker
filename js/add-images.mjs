@@ -1,18 +1,24 @@
 // The three ways to add images: the button, dropping files on the page, and pasting.
+// Lists exported by the app (.tierlist files) can be dropped or pasted too.
 
 import { byId } from './dom.mjs';
 import { IMAGE_TYPES, readImage } from './image-files.mjs';
 import { storeImage } from './image-store.mjs';
+import { importFiles } from './import-export.mjs';
 import { UNRANKED, addItems, newImageItem } from './list.mjs';
 import { hideNotice, showNotice } from './notice.mjs';
 import { runInOrder } from './queue.mjs';
 import { change } from './store.mjs';
 import { texts } from './texts.mjs';
+import { isListFile } from './tierlist-file.mjs';
 
 const fileInput = byId('image-input');
 
-function addImages(files, zone = UNRANKED) {
-  runInOrder(() => addBatch(files, zone));
+function addFiles(files, zone = UNRANKED) {
+  const listFiles = files.filter(isListFile);
+  const imageFiles = files.filter((file) => !isListFile(file));
+  if (imageFiles.length) runInOrder(() => addBatch(imageFiles, zone));
+  if (listFiles.length) importFiles(listFiles);
 }
 
 async function addBatch(files, zone) {
@@ -50,7 +56,7 @@ export function initAddImages() {
   fileInput.accept = IMAGE_TYPES.join(',');
   byId('add-images').addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', () => {
-    addImages([...fileInput.files]);
+    addFiles([...fileInput.files]);
     fileInput.value = ''; // so that choosing the same file again still counts as a change
   });
 
@@ -68,7 +74,7 @@ export function initAddImages() {
     if (!holdsFiles(event)) return;
     event.preventDefault();
     highlight(null);
-    addImages([...event.dataTransfer.files], zoneUnder(event)?.dataset.zone);
+    addFiles([...event.dataTransfer.files], zoneUnder(event)?.dataset.zone);
   });
 
   document.addEventListener('paste', (event) => {
@@ -77,6 +83,6 @@ export function initAddImages() {
     const wantsText = event.target.matches?.('input') && event.clipboardData.types.includes('text/plain');
     if (!files.length || wantsText) return;
     event.preventDefault();
-    addImages(files);
+    addFiles(files);
   });
 }
