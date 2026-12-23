@@ -1,0 +1,28 @@
+# Secrets : ce projet n'en a pas besoin, ceci évite les accidents
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Éditeurs et outils
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# Divers
+node_modules/
+*.log
+*.tmp

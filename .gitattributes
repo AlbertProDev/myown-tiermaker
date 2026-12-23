@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Bibliothèques externes : gardées à l’identique, fins de ligne comprises.
+vendor/** -text

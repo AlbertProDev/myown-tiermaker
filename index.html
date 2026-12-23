@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Seuls les fichiers du site lui-même peuvent être chargés : aucun script en ligne, aucun domaine externe. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>MyOwn-TierMaker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/startup-check.js"></script>
+  <script type="module" src="js/main.mjs"></script>
+</head>
+<body>
+
+  <!--
+    Message affiché quand l'application ne démarre pas, notamment après un double-clic sur index.html.
+    Son texte est écrit ici et non dans js/texts.mjs : dans ce cas précis, les modules ne se chargent pas.
+  -->
+  <section id="startup-help" class="startup-help">
+    <h1>MyOwn-TierMaker n’a pas démarré</h1>
+    <p>
+      Si vous avez ouvert <code>index.html</code> par double-clic, c’est normal :
+      le navigateur bloque une partie du site dans ce mode. Il faut passer par un petit serveur local.
+    </p>
+    <ol>
+      <li>Ouvrir un terminal dans le dossier du projet.</li>
+      <li>Lancer <code>python -m http.server</code></li>
+      <li>Ouvrir <a href="http://localhost:8000">http://localhost:8000</a> dans le navigateur.</li>
+    </ol>
+    <p>Dans les autres cas, rechargez la page ou mettez votre navigateur à jour.</p>
+  </section>
+
+  <!-- Les textes de l'application viennent de js/texts.mjs, grâce aux attributs data-text et data-label. -->
+  <div id="app" class="app" hidden>
+    <header class="app-header">
+      <h1 data-text="appName"></h1>
+    </header>
+
+    <main>
+      <div id="tiers" class="tiers"></div>
+      <button id="add-tier" class="button" type="button" data-text="addTier"></button>
+
+      <section class="unranked" aria-labelledby="unranked-title">
+        <h2 id="unranked-title" data-text="unranked"></h2>
+        <form id="add-text" class="add-text">
+          <input id="new-text" class="field" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" data-label="newText" data-placeholder="newText">
+          <button class="button button-primary" type="submit" data-text="add"></button>
+        </form>
+        <div id="unranked" class="items" data-zone="unranked"></div>
+        <p id="empty-hint" class="hint" data-text="emptyHint"></p>
+      </section>
+    </main>
+
+    <!-- Barre affichée quand un élément est sélectionné : l'alternative au glissement. -->
+    <div id="move-bar" class="move-bar" role="group" aria-labelledby="move-title" hidden>
+      <p id="move-title" class="move-title"></p>
+      <div id="move-targets" class="move-targets"></div>
+      <div class="move-actions">
+        <button id="delete-item" class="button button-danger" type="button" data-text="deleteItem"></button>
+        <button id="cancel-move" class="button" type="button" data-text="cancel"></button>
+      </div>
+    </div>
+
+    <dialog id="tier-dialog" class="dialog" aria-labelledby="tier-dialog-title" tabindex="-1">
+      <form method="dialog" class="dialog-content">
+        <h2 id="tier-dialog-title" data-text="tierDialogTitle"></h2>
+        <label class="labelled">
+          <span data-text="tierName"></span>
+          <input id="tier-name" class="field" type="text" maxlength="40" autocomplete="off" enterkeyhint="done">
+        </label>
+        <label class="labelled">
+          <span data-text="tierColor"></span>
+          <input id="tier-color" class="field field-color" type="color">
+        </label>
+        <div class="button-row">
+          <button id="tier-up" class="button" type="button" data-text="moveUp"></button>
+          <button id="tier-down" class="button" type="button" data-text="moveDown"></button>
+        </div>
+        <button id="tier-delete" class="button button-danger" type="button" data-text="deleteTier"></button>
+        <p class="hint" data-text="deleteTierHint"></p>
+        <button class="button button-primary" type="submit" data-text="done"></button>
+      </form>
+    </dialog>
+
+    <p id="announcer" class="visually-hidden" role="status"></p>
+  </div>
+
+</body>
+</html>
