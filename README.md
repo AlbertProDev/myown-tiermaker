@@ -3,6 +3,10 @@
 Make tier lists with your own images. Free and open source, with no account, no ads and no tracking:
 everything stays in your browser.
 
+# Why ?
+I wanted personal features, and a simple web-app. 
+You can host your own or open its github pages. The rest of the README is written by Claude.
+
 **[Open the app](https://albertprodev.github.io/myown-tiermaker/)**
 
 ![A tier list about the weather, with tiers from S to D](docs/screenshot.png)
