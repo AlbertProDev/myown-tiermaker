@@ -1,5 +1,5 @@
-// L'alternative au glissement : on choisit un élément (doigt, souris ou clavier), puis sa destination,
-// soit dans la barre du bas, soit en touchant directement le tier.
+// The alternative to dragging: pick an item (touch, mouse or keyboard), then its destination,
+// either in the bottom bar or by tapping the tier itself.
 
 import { announce, byId, create } from './dom.mjs';
 import { UNRANKED, findTier, moveItem, removeItem, zoneOf } from './list.mjs';
@@ -26,7 +26,7 @@ export function toggleSelection(itemId) {
   clearSelection();
   selectedId = itemId;
   updateBar(getList());
-  // Au clavier, on arrive ainsi directement sur le choix de la destination.
+  // Takes keyboard users straight to the choice of destination.
   targets.querySelector('button:enabled')?.focus({ preventScroll: true });
 }
 

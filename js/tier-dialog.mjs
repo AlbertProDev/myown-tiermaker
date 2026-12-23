@@ -1,4 +1,4 @@
-// Fenêtre de réglages d'un tier : nom, couleur, position, suppression.
+// Tier settings dialog: name, color, position, deletion.
 
 import { announce, byId } from './dom.mjs';
 import { findTier, moveTier, removeTier, updateTier } from './list.mjs';
@@ -22,12 +22,12 @@ export function openTierDialog(id, { rename = false } = {}) {
   colorInput.value = tier.color;
   updateMoveButtons();
   dialog.showModal();
-  // On ne place le curseur dans le nom que si c'est utile : sur mobile, cela ouvre le clavier.
+  // Only focus the name field when it helps: on mobile, doing so opens the keyboard.
   if (rename) nameInput.select();
   else dialog.focus();
 }
 
-// Un nom vide est ignoré : le tier garde le précédent.
+// An empty name is ignored: the tier keeps its previous one.
 function save() {
   change((list) => {
     const name = nameInput.value.trim() || findTier(list, tierId)?.name;
@@ -58,7 +58,7 @@ export function initTierDialog() {
     announce(texts.tierDeleted(name));
     dialog.close();
   });
-  // Un clic à côté de la fenêtre la ferme.
+  // Clicking outside the dialog closes it.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });

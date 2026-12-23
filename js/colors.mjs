@@ -1,9 +1,13 @@
-// Couleurs des tiers.
+// Tier colors.
 
-export const DEFAULT_COLORS = ['#d6336c', '#f08c2e', '#f2c230', '#4fb286', '#4c8bd6', '#8a6fd1', '#8b95a1'];
+// The usual tier list scale, from red to green, then further hues for added tiers.
+export const DEFAULT_COLORS = [
+  '#f4736c', '#f9ad66', '#f8d268', '#f2ee6d', '#a9e070',
+  '#6fd69a', '#69cfe0', '#7ba6f7', '#b78df2', '#f08cc4',
+];
 
-// Choisit un texte noir ou blanc, selon ce qui se lit le mieux sur la couleur de fond.
-// Formule de luminance des règles d'accessibilité WCAG ; 0.179 est le point où noir et blanc se valent.
+// Picks black or white text, whichever reads best on the background color.
+// Luminance formula from the WCAG accessibility guidelines; at 0.179, black and white are equally readable.
 export function readableTextColor(hexColor) {
   const [red, green, blue] = [1, 3, 5].map((start) => {
     const channel = parseInt(hexColor.slice(start, start + 2), 16) / 255;

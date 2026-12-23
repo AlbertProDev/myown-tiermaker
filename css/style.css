@@ -1,43 +1,31 @@
-/* L'interface reste neutre : la couleur est réservée aux tiers et à leur contenu. */
+/* The classic tier list look: a dark board, tightly packed rows, and color only in the tier labels. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --background: #eef0f2;
-  --surface: #ffffff;
-  --text: #1b1f24;
-  --text-soft: #58616b;
-  --border: #c9ced4;
-  --control-border: #7b858f;
-  --danger: #b3261e;
-  --focus: #1f5fd6;
+  --background: #17181b;
+  --board: #050506; /* thin lines between the rows */
+  --row: #242529;
+  --tile-background: #3a3c43;
+  --surface: #2b2d32;
+  --text: #f3f3f4;
+  --text-soft: #adb0b8;
+  --control-border: #7e828c;
+  --danger: #ff9a90;
+  --focus: #8ab4ff;
 
-  --tile: 4.25rem;
-  --gap: 0.375rem;
-  --radius: 0.625rem;
-  --touch: 2.75rem; /* 44 px : taille minimale d'un bouton au doigt */
+  --tile: 4.5rem;
+  --line: 2px;
+  --radius: 0.375rem;
+  --touch: 2.75rem; /* 44px: minimum size of a button for touch */
 
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   line-height: 1.45;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #14171a;
-    --surface: #1f2428;
-    --text: #edf0f2;
-    --text-soft: #a5afb8;
-    --border: #3a4249;
-    --control-border: #7d8892;
-    --danger: #ff9a90;
-    --focus: #8ab4ff;
-  }
-}
-
 @media (min-width: 48rem) {
   :root {
     --tile: 5.5rem;
-    --gap: 0.5rem;
   }
 }
 
@@ -77,8 +65,8 @@ p {
   white-space: nowrap;
 }
 
-/* --- Message de démarrage ---
-   Immédiat en file://, sinon après 4 secondes si l'application n'est toujours pas lancée. */
+/* --- Startup message ---
+   Immediate on file://, otherwise after 4 seconds if the app still has not started. */
 
 .startup-help {
   max-width: 38rem;
@@ -101,6 +89,10 @@ p {
   margin-block: 0.5rem;
 }
 
+.startup-help a {
+  color: var(--focus);
+}
+
 .startup-help code {
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
@@ -113,7 +105,7 @@ p {
   }
 }
 
-/* --- Mise en page --- */
+/* --- Layout --- */
 
 .app {
   max-width: 75rem;
@@ -133,7 +125,7 @@ main {
   padding: 0 0.75rem 1.5rem;
 }
 
-/* --- Boutons et champs --- */
+/* --- Buttons and fields --- */
 
 button,
 input {
@@ -164,7 +156,7 @@ button:disabled {
 .button-primary {
   border-color: var(--text);
   background: var(--text);
-  color: var(--surface);
+  color: var(--background);
 }
 
 .button-danger {
@@ -182,6 +174,10 @@ button:disabled {
   background: var(--surface);
 }
 
+.field::placeholder {
+  color: var(--text-soft);
+}
+
 .field-color {
   padding: 0.25rem;
   cursor: pointer;
@@ -196,17 +192,16 @@ button:disabled {
 
 .tiers {
   display: grid;
-  gap: var(--gap);
+  gap: var(--line);
   margin-bottom: 0.75rem;
+  border: var(--line) solid var(--board);
+  background: var(--board);
 }
 
 .tier {
   display: grid;
   grid-template-columns: 4rem minmax(0, 1fr) var(--touch);
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
-  background: color-mix(in srgb, var(--tier-color) 14%, var(--surface));
+  background: var(--row);
 }
 
 .tier-label {
@@ -221,23 +216,27 @@ button:disabled {
 
 .tier-name {
   max-width: 100%;
-  font-size: 1.625rem;
-  font-weight: 800;
-  line-height: 1.1;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
 .tier-name.is-long {
   font-size: 0.8125rem;
-  font-weight: 700;
 }
 
 .tier-settings {
   min-height: var(--touch);
   border: 0;
   background: none;
+  color: var(--text-soft);
   font-size: 1.5rem;
   line-height: 1;
+}
+
+.tier-settings:hover {
+  color: var(--text);
 }
 
 .tier-settings:focus-visible {
@@ -250,7 +249,7 @@ button:disabled {
   }
 
   .tier-name {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
   .tier-name.is-long {
@@ -258,15 +257,15 @@ button:disabled {
   }
 }
 
-/* --- Éléments --- */
+/* --- Items --- */
 
 .items {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: var(--gap);
-  min-height: calc(var(--tile) + 2 * var(--gap));
-  padding: var(--gap);
+  gap: var(--line);
+  min-height: calc(var(--tile) + 2 * var(--line));
+  padding: var(--line);
 }
 
 .item {
@@ -274,9 +273,8 @@ button:disabled {
   height: var(--tile);
   padding: 0.25rem;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  background: var(--surface);
+  border: 0;
+  background: var(--tile-background);
   cursor: grab;
 }
 
@@ -291,7 +289,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-/* Un appui prolongé doit démarrer le glissement, pas sélectionner du texte ni ouvrir un menu. */
+/* A long press must start the drag, not select text or open a menu. */
 .item,
 .tier-label {
   user-select: none;
@@ -299,9 +297,11 @@ button:disabled {
   -webkit-touch-callout: none;
 }
 
+/* Items touch each other, so their outlines are drawn inside. */
+.item:focus-visible,
 .item[aria-pressed="true"] {
   outline: 3px solid var(--focus);
-  outline-offset: 1px;
+  outline-offset: -3px;
 }
 
 .drag-placeholder {
@@ -309,12 +309,12 @@ button:disabled {
 }
 
 .drag-floating {
-  opacity: 0.95 !important; /* SortableJS impose 0.8 directement sur l'élément */
-  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 35%);
+  opacity: 0.95 !important; /* SortableJS sets 0.8 directly on the element */
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 60%);
   cursor: grabbing;
 }
 
-/* --- Zone « Non classées » --- */
+/* --- Unranked zone --- */
 
 .unranked {
   display: grid;
@@ -327,8 +327,8 @@ button:disabled {
 }
 
 .unranked .items {
-  border: 1px dashed var(--control-border);
-  border-radius: var(--radius);
+  border: var(--line) solid var(--board);
+  background: var(--row);
 }
 
 .add-text {
@@ -341,14 +341,14 @@ button:disabled {
   flex: none;
 }
 
-/* --- Déplacement sans glisser --- */
+/* --- Moving without dragging --- */
 
 .is-selecting [data-zone] {
   cursor: pointer;
 }
 
 .is-selecting .tier {
-  box-shadow: 0 0 0 2px var(--tier-color);
+  box-shadow: inset 0 0 0 2px var(--tier-color);
 }
 
 .move-bar {
@@ -361,7 +361,7 @@ button:disabled {
   padding: 0.75rem;
   padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--control-border);
-  background: var(--surface);
+  background: var(--background);
 }
 
 .move-title {
@@ -382,14 +382,14 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-/* --- Fenêtre de réglages --- */
+/* --- Settings dialog --- */
 
 .dialog {
   width: min(24rem, calc(100vw - 1.5rem));
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--background);
   color: var(--text);
 }
 
@@ -398,7 +398,7 @@ button:disabled {
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: rgb(0 0 0 / 60%);
 }
 
 .dialog-content {

@@ -1,4 +1,4 @@
-// Point de départ de l'application : relie les boutons de la page aux modifications de la liste.
+// Entry point of the app: connects the buttons on the page to changes in the list.
 
 import { announce, byId, fillTexts } from './dom.mjs';
 import { addTextItem, addTier } from './list.mjs';
@@ -34,7 +34,7 @@ byId('add-text').addEventListener('submit', (event) => {
   input.focus();
 });
 
-// Un seul écouteur pour tous les tiers et tous les éléments, même ceux ajoutés plus tard.
+// A single listener for all tiers and items, including those added later.
 app.addEventListener('click', ({ target }) => {
   const item = target.closest('.item');
   const settings = target.closest('.tier-settings');
@@ -44,6 +44,6 @@ app.addEventListener('click', ({ target }) => {
   else if (zone && hasSelection()) moveSelectionTo(zone.dataset.zone);
 });
 
-// Tout a fonctionné : on remplace le message d'aide par l'application.
+// Everything worked: replace the help message with the app.
 byId('startup-help').remove();
 app.hidden = false;

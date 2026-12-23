@@ -1,38 +1,37 @@
-// Tous les textes de l'interface. Pour traduire l'application, c'est le seul fichier à modifier
-// (avec le message de démarrage d'index.html, qui doit s'afficher même sans JavaScript).
-// \u00a0 est une espace insécable : elle évite un retour à la ligne avant « : » ou après « « ».
+// All the text of the interface. To translate the app, this is the only file to change
+// (plus the startup message in index.html, which must show up even without JavaScript).
 
 export const texts = {
   appName: 'MyOwn-TierMaker',
 
   // Tiers
-  addTier: 'Ajouter un tier',
-  newTierName: 'Nouveau',
-  tierLabel: (name) => `Tier ${name}`,
-  tierSettings: (name) => `Réglages du tier ${name}`,
-  tierDialogTitle: 'Réglages du tier',
-  tierName: 'Nom',
-  tierColor: 'Couleur',
-  moveUp: 'Monter',
-  moveDown: 'Descendre',
-  deleteTier: 'Supprimer ce tier',
-  deleteTierHint: 'Ses éléments retourneront dans «\u00a0Non classées\u00a0».',
-  done: 'Terminé',
+  addTier: 'Add tier',
+  newTierName: 'New',
+  tierLabel: (name) => `${name} tier`,
+  tierSettings: (name) => `Settings for ${name} tier`,
+  tierDialogTitle: 'Tier settings',
+  tierName: 'Name',
+  tierColor: 'Color',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  deleteTier: 'Delete tier',
+  deleteTierHint: 'Its items will go back to Unranked.',
+  done: 'Done',
 
-  // Éléments
-  unranked: 'Non classées',
-  newText: 'Texte à classer',
-  add: 'Ajouter',
-  emptyHint: 'Ajoutez un texte, puis glissez-le dans un tier. Vous pouvez aussi le toucher, puis toucher le tier voulu.',
+  // Items
+  unranked: 'Unranked',
+  newText: 'Text to rank',
+  add: 'Add',
+  emptyHint: 'Add some text, then drag it into a tier. You can also tap it, then tap the tier you want.',
 
-  // Déplacement sans glisser
-  moveTitle: (name) => `Déplacer «\u00a0${name}\u00a0» vers\u00a0:`,
-  deleteItem: 'Supprimer',
-  cancel: 'Annuler',
+  // Moving without dragging
+  moveTitle: (name) => `Move “${name}” to:`,
+  deleteItem: 'Delete',
+  cancel: 'Cancel',
 
-  // Messages lus par les lecteurs d'écran
-  itemAdded: (name) => `${name} ajouté dans Non classées`,
-  itemMoved: (name, zone) => `${name} déplacé dans ${zone}`,
-  itemDeleted: (name) => `${name} supprimé`,
-  tierDeleted: (name) => `Tier ${name} supprimé`,
+  // Messages for screen readers
+  itemAdded: (name) => `${name} added to Unranked`,
+  itemMoved: (name, zone) => `${name} moved to ${zone}`,
+  itemDeleted: (name) => `${name} deleted`,
+  tierDeleted: (name) => `${name} tier deleted`,
 };

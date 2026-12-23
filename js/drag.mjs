@@ -1,7 +1,7 @@
-// Glisser-déposer, avec la bibliothèque SortableJS.
+// Drag and drop, using the SortableJS library.
 //
-// SortableJS déplace les éléments dans la page pendant le geste. Au moment du dépôt, on lit la nouvelle
-// position, on modifie la liste, puis view.mjs remet la page en accord avec elle.
+// SortableJS moves elements around the page during the gesture. On drop, we read the new position
+// and change the list, then view.mjs brings the page back in line with it.
 
 import Sortable from '../vendor/sortablejs/sortable.esm.mjs';
 import { moveItem, moveTier } from './list.mjs';
@@ -12,15 +12,15 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const commonOptions = {
   animation: reducedMotion ? 0 : 150,
-  // Même mécanisme à la souris et au doigt, au lieu du glisser-déposer natif du navigateur.
+  // Same mechanism for mouse and touch, instead of the browser's native drag and drop.
   forceFallback: true,
   fallbackOnBody: true,
   fallbackTolerance: 4,
-  // Au doigt, il faut un appui prolongé : un geste rapide continue de faire défiler la page.
+  // Touch needs a long press, so that a quick swipe still scrolls the page.
   delay: 250,
   delayOnTouchOnly: true,
   touchStartThreshold: 8,
-  // Défilement automatique près des bords de l'écran.
+  // Automatic scrolling near the edges of the screen.
   scrollSensitivity: 90,
   scrollSpeed: 14,
   ghostClass: 'drag-placeholder',
@@ -28,14 +28,14 @@ const commonOptions = {
   onStart: clearSelection,
 };
 
-// À la souris, le navigateur envoie un clic juste après le dépôt. On l'ignore,
-// sinon l'élément qu'on vient de déposer serait aussitôt sélectionné.
+// With a mouse, the browser sends a click right after the drop. We ignore it,
+// otherwise the item that was just dropped would immediately be selected.
 let dragEndedAt = -Infinity;
 document.addEventListener('click', (event) => {
   if (event.timeStamp - dragEndedAt < 50) event.stopPropagation();
 }, true);
 
-// Rend les éléments d'une zone déplaçables, y compris vers les autres zones.
+// Makes the items of a zone draggable, including to other zones.
 export function makeItemsSortable(zoneElement) {
   return Sortable.create(zoneElement, {
     ...commonOptions,
@@ -50,7 +50,7 @@ export function makeItemsSortable(zoneElement) {
   });
 }
 
-// Permet de réordonner les tiers en les tenant par leur étiquette.
+// Lets tiers be reordered by dragging their label.
 export function makeTiersSortable(tiersElement) {
   return Sortable.create(tiersElement, {
     ...commonOptions,

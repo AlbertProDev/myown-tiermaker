@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Seuls les fichiers du site lui-même peuvent être chargés : aucun script en ligne, aucun domaine externe. -->
+  <!-- Only the site's own files can be loaded: no inline scripts, no external domains. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <title>MyOwn-TierMaker</title>
   <link rel="stylesheet" href="css/style.css">
@@ -15,24 +15,24 @@
 <body>
 
   <!--
-    Message affiché quand l'application ne démarre pas, notamment après un double-clic sur index.html.
-    Son texte est écrit ici et non dans js/texts.mjs : dans ce cas précis, les modules ne se chargent pas.
+    Shown when the app does not start, typically after double-clicking index.html.
+    Its text lives here rather than in js/texts.mjs, because modules do not load in that case.
   -->
   <section id="startup-help" class="startup-help">
-    <h1>MyOwn-TierMaker n’a pas démarré</h1>
+    <h1>MyOwn-TierMaker did not start</h1>
     <p>
-      Si vous avez ouvert <code>index.html</code> par double-clic, c’est normal :
-      le navigateur bloque une partie du site dans ce mode. Il faut passer par un petit serveur local.
+      If you opened <code>index.html</code> by double-clicking it, this is expected:
+      browsers block part of the site in that mode. It needs a small local server.
     </p>
     <ol>
-      <li>Ouvrir un terminal dans le dossier du projet.</li>
-      <li>Lancer <code>python -m http.server</code></li>
-      <li>Ouvrir <a href="http://localhost:8000">http://localhost:8000</a> dans le navigateur.</li>
+      <li>Open a terminal in the project folder.</li>
+      <li>Run <code>python -m http.server</code></li>
+      <li>Open <a href="http://localhost:8000">http://localhost:8000</a> in your browser.</li>
     </ol>
-    <p>Dans les autres cas, rechargez la page ou mettez votre navigateur à jour.</p>
+    <p>Otherwise, reload the page or update your browser.</p>
   </section>
 
-  <!-- Les textes de l'application viennent de js/texts.mjs, grâce aux attributs data-text et data-label. -->
+  <!-- The app's text comes from js/texts.mjs, through the data-text and data-label attributes. -->
   <div id="app" class="app" hidden>
     <header class="app-header">
       <h1 data-text="appName"></h1>
@@ -53,7 +53,7 @@
       </section>
     </main>
 
-    <!-- Barre affichée quand un élément est sélectionné : l'alternative au glissement. -->
+    <!-- Shown when an item is selected: the alternative to dragging. -->
     <div id="move-bar" class="move-bar" role="group" aria-labelledby="move-title" hidden>
       <p id="move-title" class="move-title"></p>
       <div id="move-targets" class="move-targets"></div>

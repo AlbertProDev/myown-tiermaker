@@ -1,21 +1,21 @@
-// La tier list, sous forme de simples données, et toutes les façons de la modifier.
+// The tier list as plain data, and every way to change it.
 //
-// Forme d'une liste :
+// Shape of a list:
 //   {
-//     tiers:    [{ id, name, color, items: [identifiants] }],
-//     unranked: [identifiants],
-//     items:    { [identifiant]: { id, type: 'text', text } },
+//     tiers:    [{ id, name, color, items: [ids] }],
+//     unranked: [ids],
+//     items:    { [id]: { id, type: 'text', text } },
 //   }
 //
-// Règle à respecter : aucune fonction ne modifie la liste reçue, chacune en renvoie une nouvelle.
-// Si rien ne change, elle renvoie la liste d'origine. Ce fichier ne touche jamais à la page.
+// The rule: no function modifies the list it receives, each one returns a new list.
+// If nothing changes, it returns the original list. This file never touches the page.
 
 import { DEFAULT_COLORS } from './colors.mjs';
 
-// Identifiant de la zone « Non classées ». Une « zone » est soit un tier, soit celle-ci.
+// Id of the Unranked zone. A "zone" is either a tier or this one.
 export const UNRANKED = 'unranked';
 
-// crypto.randomUUID() serait plus court, mais n'existe pas sur une adresse http:// du réseau local.
+// crypto.randomUUID() would be shorter, but does not exist on a local network http:// address.
 function newId() {
   const bytes = crypto.getRandomValues(new Uint8Array(12));
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -25,7 +25,7 @@ function newTier(name, color) {
   return { id: newId(), name, color, items: [] };
 }
 
-// Applique une fonction au contenu de chaque zone.
+// Applies a function to the content of every zone.
 function mapZones(list, change) {
   return {
     ...list,
@@ -46,13 +46,13 @@ export function createList() {
   };
 }
 
-// --- Lecture ---
+// --- Reading ---
 
 export function findTier(list, tierId) {
   return list.tiers.find((tier) => tier.id === tierId);
 }
 
-// Renvoie l'identifiant de la zone où se trouve un élément.
+// Returns the id of the zone an item is in.
 export function zoneOf(list, itemId) {
   return list.tiers.find((tier) => tier.items.includes(itemId))?.id ?? UNRANKED;
 }
@@ -76,7 +76,7 @@ export function moveTier(list, tierId, index) {
   return { ...list, tiers: insertAt(list.tiers.filter((other) => other !== tier), index, tier) };
 }
 
-// Les éléments du tier supprimé retournent dans « Non classées ».
+// The items of a deleted tier go back to Unranked.
 export function removeTier(list, tierId) {
   const tier = findTier(list, tierId);
   if (!tier) return list;
@@ -87,14 +87,14 @@ export function removeTier(list, tierId) {
   };
 }
 
-// --- Éléments ---
+// --- Items ---
 
 export function addTextItem(list, text) {
   const item = { id: newId(), type: 'text', text };
   return { ...list, items: { ...list.items, [item.id]: item }, unranked: [...list.unranked, item.id] };
 }
 
-// Sans position précisée, l'élément va à la fin de la zone.
+// Without an index, the item goes to the end of the zone.
 export function moveItem(list, itemId, zone, index = Infinity) {
   const without = mapZones(list, (ids) => ids.filter((id) => id !== itemId));
   return mapZones(without, (ids, id) => (id === zone ? insertAt(ids, index, itemId) : ids));

@@ -1,5 +1,5 @@
-// Garde la liste affichée en ce moment et prévient le reste de l'application quand elle change.
-// Toute modification passe par change() : c'est ici que se brancheront la sauvegarde et l'annulation.
+// Holds the list currently on screen and tells the rest of the app when it changes.
+// Every modification goes through change(): saving and undo will plug in here.
 
 import { createList } from './list.mjs';
 
@@ -10,7 +10,7 @@ export function getList() {
   return currentList;
 }
 
-// Exemple : change((list) => moveItem(list, itemId, tierId));
+// Example: change((list) => moveItem(list, itemId, tierId));
 export function change(operation) {
   const nextList = operation(currentList);
   if (nextList === currentList) return;

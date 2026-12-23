@@ -1,4 +1,4 @@
-# Secrets : ce projet n'en a pas besoin, ceci évite les accidents
+# Secrets: this project needs none, this only prevents accidents
 .env
 .env.*
 *.pem
@@ -9,20 +9,20 @@ id_rsa*
 id_ed25519*
 credentials*.json
 
-# Système
+# System
 .DS_Store
 Thumbs.db
 desktop.ini
 $RECYCLE.BIN/
 
-# Éditeurs et outils
+# Editors and tools
 .vscode/
 .idea/
 .claude/
 *.swp
 *~
 
-# Divers
+# Misc
 node_modules/
 *.log
 *.tmp

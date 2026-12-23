@@ -1,5 +1,5 @@
-// Affiche la liste : à chaque changement, render() met la page en accord avec les données.
-// Les éléments HTML existants sont réutilisés, pour ne pas tout redessiner à chaque fois.
+// Displays the list: on every change, render() brings the page in line with the data.
+// Existing HTML elements are reused, to avoid redrawing everything each time.
 
 import { readableTextColor } from './colors.mjs';
 import { byId, create, syncChildren } from './dom.mjs';
@@ -9,8 +9,8 @@ import { texts } from './texts.mjs';
 const tiersElement = byId('tiers');
 const unrankedElement = byId('unranked');
 
-const tierViews = new Map(); // identifiant du tier -> ses éléments HTML
-const itemElements = new Map(); // identifiant de l'élément -> son bouton
+const tierViews = new Map(); // tier id -> its HTML elements
+const itemElements = new Map(); // item id -> its button
 
 export function initView() {
   makeTiersSortable(tiersElement);
@@ -25,7 +25,7 @@ export function render(list) {
   byId('empty-hint').hidden = Object.keys(list.items).length > 0;
   forgetRemoved(list);
 
-  // Déplacer un élément dans la page lui fait perdre le focus : on le lui rend.
+  // Moving an element within the page makes it lose focus, so we give it back.
   if (focused !== document.activeElement && focused.isConnected) focused.focus({ preventScroll: true });
 }
 
