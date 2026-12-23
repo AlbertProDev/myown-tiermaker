@@ -99,9 +99,23 @@ export const texts = {
   addImages: 'Add images',
   addingImages: (index, total) => `Adding images: ${index} of ${total}`,
   imagesAdded: (count) => `${count} images added`,
-  imagesSkipped: (names) => {
-    const shown = names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '');
-    return `Not added, because the app cannot read them as images: ${shown}. It accepts PNG, JPEG, GIF, WebP, AVIF and BMP files, up to 100 MB each.`;
+  // reasons: a map from each reason to the names of the files. Only the first ones, to fit on a phone.
+  imagesSkipped: (reasons) => {
+    const lines = Array.from(reasons, ([reason, names]) => {
+      const shown = names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '');
+      return `Not added: ${shown}. ${reason}`;
+    });
+    const hiddenCount = [...reasons.values()].slice(4).flat().length;
+    return [...lines.slice(0, 4), ...(hiddenCount ? [`Other files not added: ${hiddenCount}`] : [])].join('\n');
+  },
+  imageErrors: {
+    unreadable: (name) => `Your device did not let the browser read this file. If it is stored online, download it first, then try again. (${name})`,
+    empty: () => 'The file is empty.',
+    tooBig: () => 'The limit is 100 MB per image.',
+    heic: () => 'This is a HEIC photo, which most browsers cannot read, even if its name ends with .jpg. Convert it to JPEG first.',
+    unknownType: (start) => `This is not a PNG, JPEG, GIF, WebP, AVIF or BMP image. (The file starts with “${start}”)`,
+    damaged: () => 'The image is too damaged to be displayed.',
+    unexpected: (name) => `Something unexpected happened. (${name})`,
   },
   close: 'Close',
 

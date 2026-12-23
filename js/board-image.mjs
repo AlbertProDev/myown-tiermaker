@@ -3,6 +3,7 @@
 import { layOutBoard } from './board-layout.mjs';
 import { readableTextColor } from './colors.mjs';
 import { placeImage } from './framing.mjs';
+import { decodeImage } from './image-files.mjs';
 import { FileError } from './tierlist-format.mjs';
 
 // The picture has up to 4 times as many pixels as the screen in each direction.
@@ -119,7 +120,7 @@ async function draw(context, scale, layout, list, getImage, onProgress) {
   const decode = async ({ item }) => {
     const original = getImage(item.imageId)?.original;
     if (!original) throw new FileError('missingImage', item.name);
-    return createImageBitmap(original);
+    return decodeImage(original);
   };
   let next = images.length ? decode(images[0]) : null;
   for (const [index, { item, x, y }] of images.entries()) {
@@ -127,24 +128,24 @@ async function draw(context, scale, layout, list, getImage, onProgress) {
     const current = next;
     next = index + 1 < images.length ? decode(images[index + 1]) : null;
     next?.catch(() => {}); // if it fails, it is reported when its turn comes
-    const bitmap = await current;
-    drawImage(context, bitmap, placeImage(item, list), toPixels(x, y, tile.width, tile.height));
-    bitmap.close();
+    const image = await current;
+    drawImage(context, image, placeImage(item, list), toPixels(x, y, tile.width, tile.height));
+    image.close();
   }
 }
 
 // Draws the part of the image that is inside its tile. The placement comes from framing.mjs.
-function drawImage(context, bitmap, placement, [tileX, tileY, tileWidth, tileHeight]) {
+function drawImage(context, image, placement, [tileX, tileY, tileWidth, tileHeight]) {
   const left = Math.max(placement.left, 0);
   const top = Math.max(placement.top, 0);
   const width = Math.min(placement.left + placement.width, 1) - left;
   const height = Math.min(placement.top + placement.height, 1) - top;
   context.drawImage(
-    bitmap,
-    ((left - placement.left) / placement.width) * bitmap.width,
-    ((top - placement.top) / placement.height) * bitmap.height,
-    (width / placement.width) * bitmap.width,
-    (height / placement.height) * bitmap.height,
+    image.source,
+    ((left - placement.left) / placement.width) * image.width,
+    ((top - placement.top) / placement.height) * image.height,
+    (width / placement.width) * image.width,
+    (height / placement.height) * image.height,
     tileX + left * tileWidth,
     tileY + top * tileHeight,
     width * tileWidth,

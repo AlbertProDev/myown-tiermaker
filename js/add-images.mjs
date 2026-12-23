@@ -23,21 +23,24 @@ function addFiles(files, zone = UNRANKED) {
 
 async function addBatch(files, zone) {
   const items = [];
-  const skipped = [];
+  const skipped = new Map(); // reason -> names of the files
   for (const [index, file] of files.entries()) {
     if (files.length > 1) showNotice(texts.addingImages(index + 1, files.length), { silent: true });
     try {
       const image = await readImage(file);
       const name = file.name.replace(/(.)\.[^.]+$/, '$1'); // without the extension
       items.push(newImageItem(name, await storeImage(image), image));
-    } catch {
-      skipped.push(file.name);
+    } catch (error) {
+      console.warn(file.name, error);
+      const explain = texts.imageErrors[error.reason] ?? texts.imageErrors.unexpected;
+      const reason = explain(error.detail ?? error.name);
+      skipped.set(reason, [...skipped.get(reason) ?? [], file.name]);
     }
   }
   // A single change for the whole batch, so that it can be undone in one go.
   if (items.length) change((list) => addItems(list, items, zone));
 
-  if (skipped.length) showNotice(texts.imagesSkipped(skipped), { isError: true });
+  if (skipped.size) showNotice(texts.imagesSkipped(skipped), { isError: true });
   else if (files.length > 1) showNotice(texts.imagesAdded(items.length));
   else hideNotice();
 }

@@ -21,10 +21,9 @@ export async function storeImage({ original, thumbnail }) {
   try {
     remember(await saveImage(image));
   } catch {
-    // Not saved, for example because storage is full: keep a copy in memory, so that the image can
-    // still be used. Saving the list will try again, and tell the user if it fails.
-    const copy = new Blob([await original.arrayBuffer()], { type: original.type });
-    remember({ ...image, original: copy, thumbnail: thumbnail === original ? copy : thumbnail });
+    // Not saved, for example because storage is full: the image stays in memory, so it can still
+    // be used. Saving the list will try again, and tell the user if it fails.
+    remember(image);
   }
   return image.id;
 }
