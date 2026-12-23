@@ -35,6 +35,10 @@ document.addEventListener('click', (event) => {
   if (event.timeStamp - dragEndedAt < 50) event.stopPropagation();
 }, true);
 
+export function isDragging() {
+  return Boolean(Sortable.active);
+}
+
 function finishDrag() {
   dragEndedAt = performance.now();
   // After a drop outside any zone, SortableJS ignores the next click. With touch, no click follows

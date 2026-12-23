@@ -4,6 +4,14 @@
 export const texts = {
   appName: 'MyOwn-TierMaker',
 
+  lightTheme: 'Light theme',
+
+  // Undo
+  undo: 'Undo',
+  redo: 'Redo',
+  undone: (left) => (left ? `Undone. ${left} more to undo.` : 'Undone. Nothing left to undo.'),
+  redone: (left) => (left ? `Redone. ${left} more to redo.` : 'Redone. Nothing left to redo.'),
+
   // Lists
   listTitle: 'List title',
   newListTitle: 'My tier list',
@@ -137,14 +145,19 @@ export const texts = {
   next: 'Next',
   reset: 'Reset',
 
+  // Deleting
+  itemDeleted: (name) => `“${name}” deleted`,
+  tierDeleted: (name) => `“${name}” tier deleted. Its items are in Unranked.`,
+
   // Moving without dragging
   moveTitle: (name) => `Move “${name}” to:`,
+  moveLeft: 'Move left',
+  moveRight: 'Move right',
   deleteItem: 'Delete',
   cancel: 'Cancel',
 
   // Messages for screen readers
   itemAdded: (name) => `${name} added to Unranked`,
   itemMoved: (name, zone) => `${name} moved to ${zone}`,
-  itemDeleted: (name) => `${name} deleted`,
-  tierDeleted: (name) => `${name} tier deleted`,
+  itemShifted: (name, position, total) => `${name}: position ${position} of ${total}`,
 };

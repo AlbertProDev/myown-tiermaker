@@ -4,3 +4,8 @@
 if (location.protocol === 'file:') {
   document.documentElement.classList.add('opened-as-file');
 }
+
+// It also runs before the page is drawn, so the chosen theme (see theme.mjs) appears without a flash.
+try {
+  document.documentElement.dataset.theme = localStorage.getItem('myown-tiermaker-theme') === 'light' ? 'light' : 'dark';
+} catch { /* storage is blocked: keep the dark theme */ }

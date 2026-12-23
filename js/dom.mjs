@@ -30,6 +30,7 @@ export function fillTexts() {
   }
   for (const element of document.querySelectorAll('[data-label]')) {
     element.setAttribute('aria-label', texts[element.dataset.label]);
+    if (element.matches('button')) element.title = texts[element.dataset.label];
   }
   for (const element of document.querySelectorAll('[data-placeholder]')) {
     element.placeholder = texts[element.dataset.placeholder];
@@ -46,6 +47,16 @@ export function closeOnOutsideClick(dialog) {
   dialog.addEventListener('click', (event) => {
     if (pressedOutside && event.target === dialog) dialog.close();
   });
+}
+
+// Enables or disables two opposite buttons, such as Undo and Redo. A disabled button loses the focus:
+// in that case the other one gets it, so that keyboard users keep their place.
+export function enablePair(first, isFirstEnabled, second, isSecondEnabled) {
+  const focused = document.activeElement;
+  first.disabled = !isFirstEnabled;
+  second.disabled = !isSecondEnabled;
+  if (focused === first && first.disabled) second.focus();
+  if (focused === second && second.disabled) first.focus();
 }
 
 // Makes screen readers read a message aloud.

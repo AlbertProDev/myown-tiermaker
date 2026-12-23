@@ -86,6 +86,10 @@ export function zoneOf(list, itemId) {
   return list.tiers.find((tier) => tier.items.includes(itemId))?.id ?? UNRANKED;
 }
 
+export function itemsIn(list, zone) {
+  return zone === UNRANKED ? list.unranked : findTier(list, zone).items;
+}
+
 // All images, in the order they appear on the board.
 export function imageItems(list) {
   const ids = [...list.tiers.flatMap((tier) => tier.items), ...list.unranked];
@@ -158,6 +162,7 @@ export function moveItem(list, itemId, zone, index = Infinity) {
 export function setCrop(list, itemId, crop) {
   if (!list.items[itemId]) return list;
   const { crop: previous, ...item } = list.items[itemId];
+  if (!crop && !previous) return list;
   return { ...list, items: { ...list.items, [itemId]: crop ? { ...item, crop } : item } };
 }
 

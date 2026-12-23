@@ -1,7 +1,8 @@
 // Tier settings dialog: name, color, position, deletion.
 
-import { announce, byId, closeOnOutsideClick } from './dom.mjs';
+import { byId, closeOnOutsideClick, enablePair } from './dom.mjs';
 import { findTier, moveTier, removeTier, updateTier } from './list.mjs';
+import { showNotice } from './notice.mjs';
 import { change, getList } from './store.mjs';
 import { texts } from './texts.mjs';
 
@@ -42,8 +43,7 @@ function move(offset) {
 }
 
 function updateMoveButtons() {
-  upButton.disabled = tierIndex() === 0;
-  downButton.disabled = tierIndex() === getList().tiers.length - 1;
+  enablePair(upButton, tierIndex() > 0, downButton, tierIndex() < getList().tiers.length - 1);
 }
 
 export function initTierDialog() {
@@ -53,9 +53,11 @@ export function initTierDialog() {
   upButton.addEventListener('click', () => move(-1));
   downButton.addEventListener('click', () => move(1));
   byId('tier-delete').addEventListener('click', () => {
+    const { name } = findTier(getList(), tierId);
     change((list) => removeTier(list, tierId));
-    announce(texts.tierDeleted(nameInput.value));
     dialog.close();
+    showNotice(texts.tierDeleted(name), { canUndo: true });
+    byId('undo').focus({ preventScroll: true }); // the button that opened the dialog is gone
   });
   closeOnOutsideClick(dialog);
 }

@@ -2,7 +2,7 @@
 // The image file is never modified, only the crop saved in the list.
 
 import { applyPlacement, cropFromPlacement, MAX_ZOOM, placeImage, wholeImageZoom } from './framing.mjs';
-import { byId, closeOnOutsideClick, itemElement } from './dom.mjs';
+import { byId, closeOnOutsideClick, enablePair, itemElement } from './dom.mjs';
 import { originalUrl } from './image-store.mjs';
 import { imageItems, setCrop } from './list.mjs';
 import { change, getList } from './store.mjs';
@@ -33,8 +33,7 @@ function show(item) {
   const index = images.findIndex((other) => other.id === item.id);
   byId('crop-title').textContent = texts.cropTitle(item.name);
   byId('crop-position').textContent = texts.position(index + 1, images.length);
-  byId('crop-previous').disabled = index === 0;
-  byId('crop-next').disabled = index === images.length - 1;
+  enablePair(byId('crop-previous'), index > 0, byId('crop-next'), index < images.length - 1);
   draw();
 }
 

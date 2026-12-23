@@ -6,7 +6,7 @@ import { announce, byId, closeOnOutsideClick, create } from './dom.mjs';
 import { updateOptions } from './list.mjs';
 import { allLists, createAndOpenList, deleteList, duplicateList, openList } from './lists.mjs';
 import { showNotice } from './notice.mjs';
-import { change, getList, onChange } from './store.mjs';
+import { change, endGroup, getList, onChange } from './store.mjs';
 import { onOtherTabChange } from './tabs.mjs';
 import { texts } from './texts.mjs';
 
@@ -82,8 +82,9 @@ function showTitle({ title }) {
 
 export function initListsDialog() {
   titleInput.addEventListener('input', () => {
-    change((list) => updateOptions(list, { title: titleInput.value }));
+    change((list) => updateOptions(list, { title: titleInput.value }), { group: 'title' });
   });
+  titleInput.addEventListener('blur', endGroup);
   titleInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') titleInput.blur();
   });
