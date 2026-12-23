@@ -4,8 +4,10 @@
 //   {
 //     tiers:    [{ id, name, color, items: [ids] }],
 //     unranked: [ids],
-//     items:    { [id]: { id, type: 'text', text } },
+//     items:    { [id]: { id, type: 'text', name } or { id, type: 'image', name, imageId } },
 //   }
+//
+// The image files themselves are in image-store.mjs.
 //
 // The rule: no function modifies the list it receives, each one returns a new list.
 // If nothing changes, it returns the original list. This file never touches the page.
@@ -16,7 +18,7 @@ import { DEFAULT_COLORS } from './colors.mjs';
 export const UNRANKED = 'unranked';
 
 // crypto.randomUUID() would be shorter, but does not exist on a local network http:// address.
-function newId() {
+export function newId() {
   const bytes = crypto.getRandomValues(new Uint8Array(12));
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -89,9 +91,22 @@ export function removeTier(list, tierId) {
 
 // --- Items ---
 
-export function addTextItem(list, text) {
-  const item = { id: newId(), type: 'text', text };
-  return { ...list, items: { ...list.items, [item.id]: item }, unranked: [...list.unranked, item.id] };
+export function newTextItem(name) {
+  return { id: newId(), type: 'text', name };
+}
+
+export function newImageItem(imageId, name) {
+  return { id: newId(), type: 'image', name, imageId };
+}
+
+// Adds items to the end of a zone, or to Unranked if that zone no longer exists.
+export function addItems(list, newItems, zone = UNRANKED) {
+  const target = findTier(list, zone) ? zone : UNRANKED;
+  const newIds = newItems.map((item) => item.id);
+  return {
+    ...mapZones(list, (ids, id) => (id === target ? [...ids, ...newIds] : ids)),
+    items: { ...list.items, ...Object.fromEntries(newItems.map((item) => [item.id, item])) },
+  };
 }
 
 // Without an index, the item goes to the end of the zone.

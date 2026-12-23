@@ -1,7 +1,9 @@
 // Entry point of the app: connects the buttons on the page to changes in the list.
 
+import { initAddImages } from './add-images.mjs';
 import { announce, byId, fillTexts } from './dom.mjs';
-import { addTextItem, addTier } from './list.mjs';
+import { addItems, addTier, newTextItem } from './list.mjs';
+import { initNotice } from './notice.mjs';
 import { hasSelection, initSelection, moveSelectionTo, toggleSelection } from './selection.mjs';
 import { change, getList, onChange } from './store.mjs';
 import { texts } from './texts.mjs';
@@ -15,6 +17,8 @@ initView();
 onChange(render);
 initSelection();
 initTierDialog();
+initNotice();
+initAddImages();
 render(getList());
 
 byId('add-tier').addEventListener('click', () => {
@@ -25,10 +29,10 @@ byId('add-tier').addEventListener('click', () => {
 byId('add-text').addEventListener('submit', (event) => {
   event.preventDefault();
   const input = byId('new-text');
-  const text = input.value.trim();
-  if (text) {
-    change((list) => addTextItem(list, text));
-    announce(texts.itemAdded(text));
+  const name = input.value.trim();
+  if (name) {
+    change((list) => addItems(list, [newTextItem(name)]));
+    announce(texts.itemAdded(name));
   }
   input.value = '';
   input.focus();

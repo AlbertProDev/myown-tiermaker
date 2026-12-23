@@ -44,14 +44,14 @@ export function moveSelectionTo(zone) {
   clearSelection();
   if (zoneOf(list, itemId) !== zone) {
     change((current) => moveItem(current, itemId, zone));
-    announce(texts.itemMoved(list.items[itemId].text, zoneName));
+    announce(texts.itemMoved(list.items[itemId].name, zoneName));
   }
   itemElement(itemId).focus({ preventScroll: true });
 }
 
 function deleteSelection() {
   const itemId = selectedId;
-  const name = getList().items[itemId].text;
+  const name = getList().items[itemId].name;
   const element = itemElement(itemId);
   const neighbour = element.nextElementSibling ?? element.previousElementSibling;
   clearSelection();
@@ -72,7 +72,7 @@ function updateBar(list) {
   if (!hasSelection()) return;
 
   itemElement(selectedId).setAttribute('aria-pressed', 'true');
-  byId('move-title').textContent = texts.moveTitle(list.items[selectedId].text);
+  byId('move-title').textContent = texts.moveTitle(list.items[selectedId].name);
 
   const currentZone = zoneOf(list, selectedId);
   const zones = [...list.tiers, { id: UNRANKED, name: texts.unranked }];

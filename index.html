@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Only the site's own files can be loaded: no inline scripts, no external domains. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
@@ -44,9 +44,11 @@
 
       <section class="unranked" aria-labelledby="unranked-title">
         <h2 id="unranked-title" data-text="unranked"></h2>
+        <button id="add-images" class="button button-primary add-images" type="button" data-text="addImages"></button>
+        <input id="image-input" type="file" multiple hidden>
         <form id="add-text" class="add-text">
           <input id="new-text" class="field" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" data-label="newText" data-placeholder="newText">
-          <button class="button button-primary" type="submit" data-text="add"></button>
+          <button class="button" type="submit" data-text="add"></button>
         </form>
         <div id="unranked" class="items" data-zone="unranked"></div>
         <p id="empty-hint" class="hint" data-text="emptyHint"></p>
@@ -83,6 +85,11 @@
         <button class="button button-primary" type="submit" data-text="done"></button>
       </form>
     </dialog>
+
+    <div id="notice" class="notice" hidden>
+      <p id="notice-text"></p>
+      <button id="close-notice" class="button" type="button" data-text="close"></button>
+    </div>
 
     <p id="announcer" class="visually-hidden" role="status"></p>
   </div>

@@ -1,0 +1,83 @@
+// The three ways to add images: the button, dropping files on the page, and pasting.
+
+import { byId } from './dom.mjs';
+import { IMAGE_TYPES, readImage } from './image-files.mjs';
+import { storeImage } from './image-store.mjs';
+import { UNRANKED, addItems, newImageItem } from './list.mjs';
+import { hideNotice, showNotice } from './notice.mjs';
+import { change } from './store.mjs';
+import { texts } from './texts.mjs';
+
+const fileInput = byId('image-input');
+
+// Batches are handled one after the other, so that two of them never compete for memory.
+let lastBatch = Promise.resolve();
+
+function addImages(files, zone = UNRANKED) {
+  lastBatch = lastBatch.then(() => addBatch(files, zone));
+}
+
+async function addBatch(files, zone) {
+  const items = [];
+  const skipped = [];
+  for (const [index, file] of files.entries()) {
+    if (files.length > 1) showNotice(texts.addingImages(index + 1, files.length), { silent: true });
+    try {
+      const imageId = storeImage(await readImage(file));
+      items.push(newImageItem(imageId, file.name.replace(/(.)\.[^.]+$/, '$1')));
+    } catch {
+      skipped.push(file.name);
+    }
+  }
+  // A single change for the whole batch, so that it can be undone in one go.
+  if (items.length) change((list) => addItems(list, items, zone));
+
+  if (skipped.length) showNotice(texts.imagesSkipped(skipped), { isError: true });
+  else if (files.length > 1) showNotice(texts.imagesAdded(items.length));
+  else hideNotice();
+}
+
+const holdsFiles = (event) => event.dataTransfer.types.includes('Files');
+
+// Dropping on a tier adds the images to it; anywhere else, they go to Unranked.
+const zoneUnder = (event) => event.target.closest?.('[data-zone]');
+
+function highlight(zoneElement) {
+  document.querySelector('.is-file-target')?.classList.remove('is-file-target');
+  zoneElement?.classList.add('is-file-target');
+}
+
+export function initAddImages() {
+  fileInput.accept = IMAGE_TYPES.join(',');
+  byId('add-images').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    addImages([...fileInput.files]);
+    fileInput.value = ''; // so that choosing the same file again still counts as a change
+  });
+
+  // Without preventDefault(), the browser would leave the app to open the dropped file.
+  document.addEventListener('dragover', (event) => {
+    if (!holdsFiles(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    highlight(zoneUnder(event) ?? byId('unranked'));
+  });
+  document.addEventListener('dragleave', (event) => {
+    if (!event.relatedTarget) highlight(null); // the pointer left the window
+  });
+  document.addEventListener('drop', (event) => {
+    if (!holdsFiles(event)) return;
+    event.preventDefault();
+    highlight(null);
+    addImages([...event.dataTransfer.files], zoneUnder(event)?.dataset.zone);
+  });
+
+  document.addEventListener('paste', (event) => {
+    const files = [...event.clipboardData.files];
+    // Copying from a document can give both text and an image of it: in a text field, the text wins.
+    const wantsText = event.target.matches?.('input') && event.clipboardData.types.includes('text/plain');
+    if (!files.length || wantsText) return;
+    event.preventDefault();
+    addImages(files);
+  });
+}

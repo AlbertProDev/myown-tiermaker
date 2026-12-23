@@ -4,6 +4,7 @@
 import { readableTextColor } from './colors.mjs';
 import { byId, create, syncChildren } from './dom.mjs';
 import { makeItemsSortable, makeTiersSortable } from './drag.mjs';
+import { thumbnailUrl } from './image-store.mjs';
 import { texts } from './texts.mjs';
 
 const tiersElement = byId('tiers');
@@ -57,13 +58,20 @@ function renderItem(item) {
     const element = create('button', {
       type: 'button',
       className: 'item',
-      title: item.text,
+      title: item.name,
       dataset: { itemId: item.id },
-    }, create('span', { className: 'item-text', textContent: item.text }));
+    }, renderContent(item));
     element.setAttribute('aria-pressed', 'false');
     itemElements.set(item.id, element);
   }
   return itemElements.get(item.id);
+}
+
+function renderContent(item) {
+  if (item.type === 'image') {
+    return create('img', { className: 'item-image', src: thumbnailUrl(item.imageId), alt: item.name, draggable: false });
+  }
+  return create('span', { className: 'item-text', textContent: item.name });
 }
 
 function forgetRemoved(list) {

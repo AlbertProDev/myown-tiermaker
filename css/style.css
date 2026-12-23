@@ -289,6 +289,19 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Fills the square tile without distorting the image: what sticks out is hidden, not lost. */
+.item-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.item:has(.item-image) {
+  padding: 0;
+}
+
 /* A long press must start the drag, not select text or open a menu. */
 .item,
 .tier-label {
@@ -331,6 +344,10 @@ button:disabled {
   background: var(--row);
 }
 
+.add-images {
+  justify-self: start;
+}
+
 .add-text {
   display: flex;
   gap: 0.5rem;
@@ -338,6 +355,46 @@ button:disabled {
 }
 
 .add-text .button {
+  flex: none;
+}
+
+/* --- Adding files --- */
+
+.items.is-file-target,
+.tier:has(> .tier-label.is-file-target) .items {
+  outline: 3px dashed var(--focus);
+  outline-offset: -3px;
+}
+
+.notice {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 60%);
+}
+
+.notice.is-error {
+  border-color: var(--danger);
+}
+
+.notice p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice .button {
   flex: none;
 }
 

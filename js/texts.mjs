@@ -21,8 +21,18 @@ export const texts = {
   // Items
   unranked: 'Unranked',
   newText: 'Text to rank',
-  add: 'Add',
-  emptyHint: 'Add some text, then drag it into a tier. You can also tap it, then tap the tier you want.',
+  add: 'Add text',
+  emptyHint: 'You can also drop image files anywhere on this page, or paste an image. Then drag it into a tier, or tap it and tap the tier you want.',
+
+  // Images
+  addImages: 'Add images',
+  addingImages: (index, total) => `Adding images: ${index} of ${total}`,
+  imagesAdded: (count) => `${count} images added`,
+  imagesSkipped: (names) => {
+    const shown = names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '');
+    return `Not added, because the app cannot read them as images: ${shown}. It accepts PNG, JPEG, GIF, WebP, AVIF and BMP files.`;
+  },
+  close: 'Close',
 
   // Moving without dragging
   moveTitle: (name) => `Move “${name}” to:`,
