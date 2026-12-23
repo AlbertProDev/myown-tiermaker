@@ -24,7 +24,8 @@ there is nothing to build and no secret to configure.
    **Deploy from a branch**, the branch **main** and the folder **/ (root)**, then **Save**.
 4. After a minute or two, the app is at `https://YOUR-NAME.github.io/myown-tiermaker/`.
 5. On the main page of the repository, next to **About**, open the settings (the gear)
-   and tick **Use your GitHub Pages website**, so that visitors find the link.
+   and tick **Use your GitHub Pages website**, so that visitors find the link. If this is your own copy,
+   also replace the address in `README.md`.
 
 The app works from any folder, so another repository name is fine too.
 

@@ -3,6 +3,8 @@
 Make tier lists with your own images. Free and open source, with no account, no ads and no tracking:
 everything stays in your browser.
 
+**[Open the app](https://albertprodev.github.io/myown-tiermaker/)**
+
 ![A tier list about the weather, with tiers from S to D](docs/screenshot.png)
 
 - **Your tiers:** S, A, B, C, D and Unranked to start with. Add, rename, recolor, reorder or delete them.
@@ -16,8 +18,7 @@ everything stays in your browser.
 
 ## Use it online
 
-Open the website linked in the **About** box at the top of this repository's GitHub page.
-There is nothing to install and no account to create.
+Open <https://albertprodev.github.io/myown-tiermaker/>. There is nothing to install and no account to create.
 
 To put your own copy online, for free, see [docs/publishing.md](docs/publishing.md).
 
