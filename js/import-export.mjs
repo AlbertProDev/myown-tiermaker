@@ -1,6 +1,7 @@
-// Exports the current list to a .tierlist file, and imports such files as new lists.
+// Exports the current list as a picture or as a .tierlist file, and imports such files as new lists.
 
-import { byId } from './dom.mjs';
+import { drawBoard } from './board-image.mjs';
+import { byId, closeOnOutsideClick } from './dom.mjs';
 import { getImage } from './image-store.mjs';
 import { importList } from './lists.mjs';
 import { showNotice } from './notice.mjs';
@@ -9,19 +10,41 @@ import { getList } from './store.mjs';
 import { texts } from './texts.mjs';
 import { readListFile, writeListFile } from './tierlist-file.mjs';
 
+const exportDialog = byId('export-dialog');
+
+// makeFile(list) returns { file, extension, message(fileName) }.
 // Uses what is on screen rather than the database: exporting is the way out when saving fails.
-async function exportCurrentList() {
-  const list = getList();
-  showNotice(texts.exporting, { silent: true });
-  try {
-    const file = await writeListFile(list, getImage);
-    const name = `${toFileName(list.title)}.tierlist`;
-    download(file, name);
-    showNotice(texts.exported(name));
-  } catch (error) {
-    console.error(error);
-    showNotice(texts.exportFailed(describe(error)), { isError: true });
-  }
+function exportAs(makeFile) {
+  exportDialog.close();
+  runInOrder(async () => {
+    const list = getList();
+    showNotice(texts.exporting, { silent: true });
+    try {
+      const { file, extension, message } = await makeFile(list);
+      const name = `${toFileName(list.title)}.${extension}`;
+      download(file, name);
+      showNotice(message(name));
+    } catch (error) {
+      console.error(error);
+      showNotice(texts.exportFailed(describe(error)), { isError: true });
+    }
+  });
+}
+
+function exportPicture() {
+  const options = { showTitle: byId('show-title').checked, showUnranked: byId('show-unranked').checked };
+  exportAs(async (list) => {
+    const { file, width, height } = await drawBoard(list, options, getImage, (index, total) => {
+      showNotice(texts.drawing(index, total), { silent: true });
+    });
+    return { file, extension: 'png', message: (name) => texts.pictureExported(name, width, height) };
+  });
+}
+
+function exportListFile() {
+  exportAs(async (list) => (
+    { file: await writeListFile(list, getImage), extension: 'tierlist', message: texts.listExported }
+  ));
 }
 
 // Removes what file systems do not allow in a name.
@@ -68,7 +91,11 @@ function describe({ name, reason, detail }) {
 export function initImportExport() {
   const input = byId('import-input');
 
-  byId('export-list').addEventListener('click', () => runInOrder(exportCurrentList));
+  byId('export-list').addEventListener('click', () => exportDialog.showModal());
+  byId('export-picture').addEventListener('click', exportPicture);
+  byId('export-file').addEventListener('click', exportListFile);
+  closeOnOutsideClick(exportDialog);
+
   byId('import-list').addEventListener('click', () => input.click());
   input.addEventListener('change', () => {
     const files = [...input.files];

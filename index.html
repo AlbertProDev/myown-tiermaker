@@ -161,6 +161,27 @@
       </div>
     </dialog>
 
+    <dialog id="export-dialog" class="dialog" aria-labelledby="export-title" tabindex="-1">
+      <div class="dialog-content">
+        <h2 id="export-title" data-text="exportList"></h2>
+        <section class="export-choice">
+          <h3 data-text="pictureTitle"></h3>
+          <p class="hint" data-text="pictureHint"></p>
+          <label class="checkbox"><input id="show-title" type="checkbox" checked><span data-text="showTitle"></span></label>
+          <label class="checkbox"><input id="show-unranked" type="checkbox"><span data-text="showUnranked"></span></label>
+          <button id="export-picture" class="button button-primary" type="button" data-text="savePicture"></button>
+        </section>
+        <section class="export-choice">
+          <h3 data-text="fileTitle"></h3>
+          <p class="hint" data-text="fileHint"></p>
+          <button id="export-file" class="button" type="button" data-text="saveFile"></button>
+        </section>
+        <form method="dialog">
+          <button class="button" type="submit" data-text="close"></button>
+        </form>
+      </div>
+    </dialog>
+
     <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-message">
       <form method="dialog" class="dialog-content">
         <p id="confirm-message" class="confirm-message"></p>

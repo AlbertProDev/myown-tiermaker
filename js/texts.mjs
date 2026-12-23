@@ -35,11 +35,23 @@ export const texts = {
   storageProtected: 'Your lists are stored on this device, in this browser only. The browser has agreed to keep them.',
   storageNotProtected: 'Your lists are stored on this device, in this browser only. The browser may delete them if the device runs out of space, so export the ones you want to keep safe.',
 
-  // .tierlist files
+  // Export
   exportList: 'Export',
+  pictureTitle: 'Picture',
+  pictureHint: 'A high definition PNG image of the tier list, to share it.',
+  showTitle: 'Show the title',
+  showUnranked: 'Include unranked items',
+  savePicture: 'Save picture',
+  drawing: (index, total) => `Drawing the picture: image ${index} of ${total}`,
+  pictureExported: (fileName, width, height) => `Saved as “${fileName}” (${width} × ${height} pixels)`,
+  fileTitle: 'Tier list file',
+  fileHint: 'The whole list with its original images, to keep a backup or open it in another browser.',
+  saveFile: 'Save .tierlist file',
   exporting: 'Preparing the file…',
-  exported: (fileName) => `Exported to “${fileName}”, with the original images.`,
+  listExported: (fileName) => `Saved as “${fileName}”, with the original images.`,
   exportFailed: (reason) => `This list was not exported: ${reason}`,
+
+  // Import
   importList: 'Import a list',
   importing: (fileName) => `Checking “${fileName}”…`,
   importingImages: (fileName, index, total) => `Checking “${fileName}”: image ${index} of ${total}`,
@@ -58,6 +70,7 @@ export const texts = {
     tooManyItems: (limit) => `it has too many items (the limit is ${limit}).`,
     tooManyFiles: (limit) => `it contains too many files (the limit is ${limit}).`,
     tooBig: () => 'it is too big (the limit is 1 GB, once unpacked).',
+    noMemory: () => 'this device does not have enough memory to draw it.',
     noSpace: () => 'there is not enough space left for this site.',
     unexpected: (name) => `something unexpected happened (${name}).`,
   },
