@@ -1,4 +1,4 @@
-// The message shown at the top of the screen: progress, result or error.
+// The message shown at the bottom of the screen: progress, result or error.
 
 import { announce, byId } from './dom.mjs';
 

@@ -34,6 +34,24 @@ export const texts = {
   },
   close: 'Close',
 
+  // Tile shape and image framing
+  tileShape: 'Tile shape',
+  shapeSquare: 'Square',
+  shapePortrait: 'Portrait',
+  shapeLandscape: 'Landscape',
+  imageFit: 'Images',
+  fitFill: 'Fill tile',
+  fitWhole: 'Whole image',
+  adjustItem: 'Adjust image',
+  cropTitle: (name) => `Adjust “${name}”`,
+  cropFrame: 'Image framing. Use the arrow keys to move the image.',
+  cropHint: 'Drag the image to move it.',
+  zoom: 'Zoom',
+  position: (index, total) => `${index} of ${total}`,
+  previous: 'Previous',
+  next: 'Next',
+  reset: 'Reset',
+
   // Moving without dragging
   moveTitle: (name) => `Move “${name}” to:`,
   deleteItem: 'Delete',

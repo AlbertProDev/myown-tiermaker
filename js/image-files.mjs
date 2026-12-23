@@ -24,38 +24,39 @@ export async function detectImageType(blob) {
   return null;
 }
 
-// Returns the untouched original and its thumbnail, or throws if the file is not a readable image.
+// Returns the untouched original, its size and its thumbnail, or throws if the file is not a readable image.
 export async function readImage(file) {
   const type = await detectImageType(file);
   if (!type) throw new Error('Not a supported image');
   // Same bytes, but labelled with the real type.
   const original = file.slice(0, file.size, type);
-  return { original, thumbnail: await makeThumbnail(original) };
-}
-
-async function makeThumbnail(original) {
   // Decoding the whole image also proves that the file is not damaged.
   const bitmap = await createImageBitmap(original);
   try {
     const { width, height } = bitmap;
-    const scale = Math.min(
-      THUMBNAIL_SHORT_SIDE / Math.min(width, height),
-      THUMBNAIL_LONG_SIDE / Math.max(width, height),
-    );
-    // Already small: the original is its own thumbnail.
-    if (scale >= 1) return original;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
-    const context = canvas.getContext('2d');
-    context.imageSmoothingQuality = 'high';
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    // Browsers that cannot write WebP use PNG instead. Both keep transparency.
-    const thumbnail = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.9));
-    if (!thumbnail) throw new Error('Thumbnail could not be created');
-    return thumbnail;
+    return { original, width, height, thumbnail: await makeThumbnail(original, bitmap) };
   } finally {
     bitmap.close();
   }
+}
+
+async function makeThumbnail(original, bitmap) {
+  const { width, height } = bitmap;
+  const scale = Math.min(
+    THUMBNAIL_SHORT_SIDE / Math.min(width, height),
+    THUMBNAIL_LONG_SIDE / Math.max(width, height),
+  );
+  // Already small: the original is its own thumbnail.
+  if (scale >= 1) return original;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  const context = canvas.getContext('2d');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  // Browsers that cannot write WebP use PNG instead. Both keep transparency.
+  const thumbnail = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.9));
+  if (!thumbnail) throw new Error('Thumbnail could not be created');
+  return thumbnail;
 }

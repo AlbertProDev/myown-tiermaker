@@ -23,8 +23,9 @@ async function addBatch(files, zone) {
   for (const [index, file] of files.entries()) {
     if (files.length > 1) showNotice(texts.addingImages(index + 1, files.length), { silent: true });
     try {
-      const imageId = storeImage(await readImage(file));
-      items.push(newImageItem(imageId, file.name.replace(/(.)\.[^.]+$/, '$1')));
+      const image = await readImage(file);
+      const name = file.name.replace(/(.)\.[^.]+$/, '$1'); // without the extension
+      items.push(newImageItem(name, storeImage(image), image));
     } catch {
       skipped.push(file.name);
     }

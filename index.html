@@ -36,11 +36,28 @@
   <div id="app" class="app" hidden>
     <header class="app-header">
       <h1 data-text="appName"></h1>
+      <div class="display-options">
+        <label class="labelled">
+          <span data-text="tileShape"></span>
+          <select id="tile-shape" class="field">
+            <option value="square" data-text="shapeSquare"></option>
+            <option value="portrait" data-text="shapePortrait"></option>
+            <option value="landscape" data-text="shapeLandscape"></option>
+          </select>
+        </label>
+        <label class="labelled">
+          <span data-text="imageFit"></span>
+          <select id="image-fit" class="field">
+            <option value="fill" data-text="fitFill"></option>
+            <option value="whole" data-text="fitWhole"></option>
+          </select>
+        </label>
+      </div>
     </header>
 
     <main>
       <div id="tiers" class="tiers"></div>
-      <button id="add-tier" class="button" type="button" data-text="addTier"></button>
+      <button id="add-tier" class="button add-tier" type="button" data-text="addTier"></button>
 
       <section class="unranked" aria-labelledby="unranked-title">
         <h2 id="unranked-title" data-text="unranked"></h2>
@@ -55,13 +72,22 @@
       </section>
     </main>
 
-    <!-- Shown when an item is selected: the alternative to dragging. -->
-    <div id="move-bar" class="move-bar" role="group" aria-labelledby="move-title" hidden>
-      <p id="move-title" class="move-title"></p>
-      <div id="move-targets" class="move-targets"></div>
-      <div class="move-actions">
-        <button id="delete-item" class="button button-danger" type="button" data-text="deleteItem"></button>
-        <button id="cancel-move" class="button" type="button" data-text="cancel"></button>
+    <!-- Stays at the bottom of the screen: messages, then the bar for the selected item. -->
+    <div class="bottom-area">
+      <div id="notice" class="notice" hidden>
+        <p id="notice-text"></p>
+        <button id="close-notice" class="button" type="button" data-text="close"></button>
+      </div>
+
+      <!-- Shown when an item is selected: the alternative to dragging. -->
+      <div id="move-bar" class="move-bar" role="group" aria-labelledby="move-title" hidden>
+        <p id="move-title" class="move-title"></p>
+        <div id="move-targets" class="move-targets"></div>
+        <div class="move-actions">
+          <button id="adjust-item" class="button" type="button" data-text="adjustItem"></button>
+          <button id="delete-item" class="button button-danger" type="button" data-text="deleteItem"></button>
+          <button id="cancel-move" class="button" type="button" data-text="cancel"></button>
+        </div>
       </div>
     </div>
 
@@ -86,10 +112,28 @@
       </form>
     </dialog>
 
-    <div id="notice" class="notice" hidden>
-      <p id="notice-text"></p>
-      <button id="close-notice" class="button" type="button" data-text="close"></button>
-    </div>
+    <dialog id="crop-dialog" class="dialog" aria-labelledby="crop-title" tabindex="-1">
+      <form method="dialog" class="dialog-content">
+        <h2 id="crop-title" class="crop-title"></h2>
+        <div id="crop-frame" class="crop-frame" role="application" tabindex="0" data-label="cropFrame">
+          <img id="crop-image" alt="" draggable="false">
+        </div>
+        <p class="hint" data-text="cropHint"></p>
+        <label class="labelled">
+          <span data-text="zoom"></span>
+          <input id="crop-zoom" class="slider" type="range" step="any">
+        </label>
+        <div class="crop-navigation">
+          <button id="crop-previous" class="button" type="button" data-text="previous"></button>
+          <span id="crop-position"></span>
+          <button id="crop-next" class="button" type="button" data-text="next"></button>
+        </div>
+        <div class="button-row">
+          <button id="crop-reset" class="button" type="button" data-text="reset"></button>
+          <button class="button button-primary" type="submit" data-text="done"></button>
+        </div>
+      </form>
+    </dialog>
 
     <p id="announcer" class="visually-hidden" role="status"></p>
   </div>

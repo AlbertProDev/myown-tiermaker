@@ -4,6 +4,8 @@ import { texts } from './texts.mjs';
 
 export const byId = (id) => document.getElementById(id);
 
+export const itemElement = (itemId) => document.querySelector(`#app [data-item-id="${itemId}"]`);
+
 // Creates an HTML element. Text goes through textContent, so it is never parsed as HTML.
 // Example: create('button', { type: 'button', textContent: 'Add', dataset: { zone: 'abc' } })
 export function create(tag, { dataset, ...properties } = {}, ...children) {
@@ -32,6 +34,18 @@ export function fillTexts() {
   for (const element of document.querySelectorAll('[data-placeholder]')) {
     element.placeholder = texts[element.dataset.placeholder];
   }
+}
+
+// Closes a dialog when the press starts and ends outside it. A drag that starts inside
+// and ends outside, for instance to select text, must not close it.
+export function closeOnOutsideClick(dialog) {
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = event.target === dialog;
+  });
+  dialog.addEventListener('click', (event) => {
+    if (pressedOutside && event.target === dialog) dialog.close();
+  });
 }
 
 // Makes screen readers read a message aloud.

@@ -2,12 +2,17 @@
 //
 // Shape of a list:
 //   {
-//     tiers:    [{ id, name, color, items: [ids] }],
-//     unranked: [ids],
-//     items:    { [id]: { id, type: 'text', name } or { id, type: 'image', name, imageId } },
+//     tileShape: 'square', 'portrait' or 'landscape',
+//     imageFit:  'fill' or 'whole',
+//     tiers:     [{ id, name, color, items: [ids] }],
+//     unranked:  [ids],
+//     items:     { [id]: item },
 //   }
 //
-// The image files themselves are in image-store.mjs.
+// An item is either { id, type: 'text', name }
+// or { id, type: 'image', name, imageId, width, height, crop }.
+// The image files themselves are in image-store.mjs. The crop, explained in framing.mjs,
+// is only there if the image was adjusted by hand.
 //
 // The rule: no function modifies the list it receives, each one returns a new list.
 // If nothing changes, it returns the original list. This file never touches the page.
@@ -42,6 +47,8 @@ function insertAt(array, index, value) {
 
 export function createList() {
   return {
+    tileShape: 'square',
+    imageFit: 'fill',
     tiers: ['S', 'A', 'B', 'C', 'D'].map((name, index) => newTier(name, DEFAULT_COLORS[index])),
     unranked: [],
     items: {},
@@ -57,6 +64,18 @@ export function findTier(list, tierId) {
 // Returns the id of the zone an item is in.
 export function zoneOf(list, itemId) {
   return list.tiers.find((tier) => tier.items.includes(itemId))?.id ?? UNRANKED;
+}
+
+// All images, in the order they appear on the board.
+export function imageItems(list) {
+  const ids = [...list.tiers.flatMap((tier) => tier.items), ...list.unranked];
+  return ids.map((id) => list.items[id]).filter((item) => item.type === 'image');
+}
+
+// --- Display options ---
+
+export function updateOptions(list, options) {
+  return { ...list, ...options };
 }
 
 // --- Tiers ---
@@ -95,8 +114,8 @@ export function newTextItem(name) {
   return { id: newId(), type: 'text', name };
 }
 
-export function newImageItem(imageId, name) {
-  return { id: newId(), type: 'image', name, imageId };
+export function newImageItem(name, imageId, { width, height }) {
+  return { id: newId(), type: 'image', name, imageId, width, height };
 }
 
 // Adds items to the end of a zone, or to Unranked if that zone no longer exists.
@@ -113,6 +132,12 @@ export function addItems(list, newItems, zone = UNRANKED) {
 export function moveItem(list, itemId, zone, index = Infinity) {
   const without = mapZones(list, (ids) => ids.filter((id) => id !== itemId));
   return mapZones(without, (ids, id) => (id === zone ? insertAt(ids, index, itemId) : ids));
+}
+
+// Without a crop, the image goes back to the automatic framing.
+export function setCrop(list, itemId, crop) {
+  const { crop: previous, ...item } = list.items[itemId];
+  return { ...list, items: { ...list.items, [itemId]: crop ? { ...item, crop } : item } };
 }
 
 export function removeItem(list, itemId) {

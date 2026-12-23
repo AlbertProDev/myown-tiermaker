@@ -14,7 +14,9 @@
   --danger: #ff9a90;
   --focus: #8ab4ff;
 
-  --tile: 4.5rem;
+  --tile-width: 4.5rem;
+  --tile-ratio: 1; /* set by display-options.mjs */
+  --tile-height: calc(var(--tile-width) / var(--tile-ratio));
   --line: 2px;
   --radius: 0.375rem;
   --touch: 2.75rem; /* 44px: minimum size of a button for touch */
@@ -23,9 +25,21 @@
   line-height: 1.45;
 }
 
+:root[data-tile-shape="landscape"] {
+  --tile-width: 6.75rem;
+}
+
 @media (min-width: 48rem) {
   :root {
-    --tile: 5.5rem;
+    --tile-width: 5.5rem;
+  }
+
+  :root[data-tile-shape="portrait"] {
+    --tile-width: 5rem;
+  }
+
+  :root[data-tile-shape="landscape"] {
+    --tile-width: 9rem;
   }
 }
 
@@ -108,11 +122,17 @@ p {
 /* --- Layout --- */
 
 .app {
+  display: flex;
+  flex-direction: column;
   max-width: 75rem;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
 }
 
 .app-header {
+  display: grid;
+  gap: 0.75rem;
   padding: 0.875rem 0.75rem;
 }
 
@@ -121,14 +141,47 @@ p {
   font-weight: 700;
 }
 
+.display-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .display-options .labelled {
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
 main {
+  flex: 1;
   padding: 0 0.75rem 1.5rem;
+}
+
+.bottom-area {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  pointer-events: none; /* the empty space around a message must not block the page */
+}
+
+.bottom-area > * {
+  pointer-events: auto;
 }
 
 /* --- Buttons and fields --- */
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -193,7 +246,6 @@ button:disabled {
 .tiers {
   display: grid;
   gap: var(--line);
-  margin-bottom: 0.75rem;
   border: var(--line) solid var(--board);
   background: var(--board);
 }
@@ -257,6 +309,10 @@ button:disabled {
   }
 }
 
+.add-tier {
+  margin-top: 0.75rem;
+}
+
 /* --- Items --- */
 
 .items {
@@ -264,13 +320,14 @@ button:disabled {
   flex-wrap: wrap;
   align-content: flex-start;
   gap: var(--line);
-  min-height: calc(var(--tile) + 2 * var(--line));
+  min-height: calc(var(--tile-height) + 2 * var(--line));
   padding: var(--line);
 }
 
 .item {
-  width: var(--tile);
-  height: var(--tile);
+  position: relative;
+  width: var(--tile-width);
+  height: var(--tile-height);
   padding: 0.25rem;
   overflow: hidden;
   border: 0;
@@ -283,23 +340,28 @@ button:disabled {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-/* Fills the square tile without distorting the image: what sticks out is hidden, not lost. */
-.item-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* framing.mjs works out the position and size, so that the image is never distorted.
+   What sticks out of the tile is hidden, not lost. */
+.item-image,
+.crop-frame img {
+  position: absolute;
   pointer-events: none;
 }
 
 .item:has(.item-image) {
-  padding: 0;
+  background: none;
+}
+
+[data-tile-shape="landscape"] .item-text {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 /* A long press must start the drag, not select text or open a menu. */
@@ -367,17 +429,13 @@ button:disabled {
 }
 
 .notice {
-  position: fixed;
-  top: calc(0.75rem + env(safe-area-inset-top));
-  right: 0.75rem;
-  left: 0.75rem;
-  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  max-width: 40rem;
-  margin: 0 auto;
+  width: fit-content;
+  max-width: min(40rem, 100% - 1.5rem);
+  margin: 0 auto calc(0.75rem + env(safe-area-inset-bottom));
   padding: 0.5rem 0.5rem 0.5rem 0.875rem;
   border: 1px solid var(--control-border);
   border-radius: var(--radius);
@@ -409,8 +467,6 @@ button:disabled {
 }
 
 .move-bar {
-  position: sticky;
-  bottom: 0;
   display: grid;
   gap: 0.625rem;
   max-height: 60vh;
@@ -472,6 +528,39 @@ button:disabled {
   display: grid;
   gap: 0.25rem;
   font-weight: 600;
+}
+
+/* --- Adjust image --- */
+
+.crop-title {
+  overflow-wrap: anywhere;
+}
+
+/* Same shape as the tiles, as large as the screen allows. */
+.crop-frame {
+  position: relative;
+  width: min(100%, min(18rem, 40vh) * var(--tile-ratio));
+  aspect-ratio: var(--tile-ratio);
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--row);
+  box-shadow: 0 0 0 1px var(--control-border);
+  cursor: move;
+  touch-action: none; /* fingers move the image, not the page */
+}
+
+.slider {
+  width: 100%;
+  min-height: var(--touch);
+  margin: 0;
+  accent-color: var(--focus);
+}
+
+.crop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .button-row {

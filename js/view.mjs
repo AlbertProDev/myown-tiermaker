@@ -4,7 +4,8 @@
 import { readableTextColor } from './colors.mjs';
 import { byId, create, syncChildren } from './dom.mjs';
 import { makeItemsSortable, makeTiersSortable } from './drag.mjs';
-import { thumbnailUrl } from './image-store.mjs';
+import { applyPlacement, placeImage } from './framing.mjs';
+import { originalUrl, thumbnailUrl } from './image-store.mjs';
 import { texts } from './texts.mjs';
 
 const tiersElement = byId('tiers');
@@ -22,7 +23,7 @@ export function render(list) {
   const focused = document.activeElement;
 
   syncChildren(tiersElement, list.tiers.map((tier) => renderTier(tier, list)));
-  syncChildren(unrankedElement, list.unranked.map((id) => renderItem(list.items[id])));
+  syncChildren(unrankedElement, list.unranked.map((id) => renderItem(list.items[id], list)));
   byId('empty-hint').hidden = Object.keys(list.items).length > 0;
   forgetRemoved(list);
 
@@ -40,7 +41,7 @@ function renderTier(tier, list) {
   name.textContent = tier.name;
   name.classList.toggle('is-long', tier.name.length > 3);
   settings.setAttribute('aria-label', texts.tierSettings(tier.name));
-  syncChildren(zone, tier.items.map((id) => renderItem(list.items[id])));
+  syncChildren(zone, tier.items.map((id) => renderItem(list.items[id], list)));
   return root;
 }
 
@@ -53,25 +54,35 @@ function createTierView(tierId) {
   return { root, name, zone, settings, sortable: makeItemsSortable(zone) };
 }
 
-function renderItem(item) {
+function renderItem(item, list) {
   if (!itemElements.has(item.id)) {
     const element = create('button', {
       type: 'button',
       className: 'item',
       title: item.name,
       dataset: { itemId: item.id },
-    }, renderContent(item));
+    }, createContent(item));
     element.setAttribute('aria-pressed', 'false');
     itemElements.set(item.id, element);
   }
-  return itemElements.get(item.id);
+  const element = itemElements.get(item.id);
+  if (item.type === 'image') frameImage(element.firstElementChild, item, list);
+  return element;
 }
 
-function renderContent(item) {
+function createContent(item) {
   if (item.type === 'image') {
-    return create('img', { className: 'item-image', src: thumbnailUrl(item.imageId), alt: item.name, draggable: false });
+    return create('img', { className: 'item-image', alt: item.name, draggable: false });
   }
   return create('span', { className: 'item-text', textContent: item.name });
+}
+
+function frameImage(imageElement, item, list) {
+  const placement = placeImage(item, list);
+  applyPlacement(imageElement, placement);
+  // The thumbnail would look blurry once enlarged.
+  const url = placement.zoom > 1.5 ? originalUrl(item.imageId) : thumbnailUrl(item.imageId);
+  if (imageElement.src !== url) imageElement.src = url;
 }
 
 function forgetRemoved(list) {

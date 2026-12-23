@@ -1,6 +1,6 @@
 // Tier settings dialog: name, color, position, deletion.
 
-import { announce, byId } from './dom.mjs';
+import { announce, byId, closeOnOutsideClick } from './dom.mjs';
 import { findTier, moveTier, removeTier, updateTier } from './list.mjs';
 import { change, getList } from './store.mjs';
 import { texts } from './texts.mjs';
@@ -58,8 +58,5 @@ export function initTierDialog() {
     announce(texts.tierDeleted(name));
     dialog.close();
   });
-  // Clicking outside the dialog closes it.
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  closeOnOutsideClick(dialog);
 }

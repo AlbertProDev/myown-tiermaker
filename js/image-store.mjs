@@ -3,14 +3,19 @@
 
 import { newId } from './list.mjs';
 
-const images = new Map(); // image id -> { original, thumbnail, url }
+const images = new Map(); // image id -> { originalUrl, thumbnailUrl }
 
 export function storeImage({ original, thumbnail }) {
   const id = newId();
-  images.set(id, { original, thumbnail, url: URL.createObjectURL(thumbnail) });
+  // These addresses only point to the files: nothing is decoded until an <img> uses them.
+  images.set(id, { originalUrl: URL.createObjectURL(original), thumbnailUrl: URL.createObjectURL(thumbnail) });
   return id;
 }
 
 export function thumbnailUrl(imageId) {
-  return images.get(imageId).url;
+  return images.get(imageId).thumbnailUrl;
+}
+
+export function originalUrl(imageId) {
+  return images.get(imageId).originalUrl;
 }

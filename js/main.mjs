@@ -1,6 +1,8 @@
 // Entry point of the app: connects the buttons on the page to changes in the list.
 
 import { initAddImages } from './add-images.mjs';
+import { initCropDialog } from './crop-dialog.mjs';
+import { initDisplayOptions } from './display-options.mjs';
 import { announce, byId, fillTexts } from './dom.mjs';
 import { addItems, addTier, newTextItem } from './list.mjs';
 import { initNotice } from './notice.mjs';
@@ -17,6 +19,8 @@ initView();
 onChange(render);
 initSelection();
 initTierDialog();
+initCropDialog();
+initDisplayOptions();
 initNotice();
 initAddImages();
 render(getList());

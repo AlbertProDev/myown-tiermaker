@@ -1,7 +1,8 @@
 // The alternative to dragging: pick an item (touch, mouse or keyboard), then its destination,
 // either in the bottom bar or by tapping the tier itself.
 
-import { announce, byId, create } from './dom.mjs';
+import { openCropDialog } from './crop-dialog.mjs';
+import { announce, byId, create, itemElement } from './dom.mjs';
 import { UNRANKED, findTier, moveItem, removeItem, zoneOf } from './list.mjs';
 import { change, getList, onChange } from './store.mjs';
 import { texts } from './texts.mjs';
@@ -11,8 +12,6 @@ const bar = byId('move-bar');
 const targets = byId('move-targets');
 
 let selectedId = null;
-
-const itemElement = (itemId) => app.querySelector(`[data-item-id="${itemId}"]`);
 
 export function hasSelection() {
   return selectedId !== null;
@@ -60,6 +59,12 @@ function deleteSelection() {
   neighbour?.focus({ preventScroll: true });
 }
 
+function adjustSelection() {
+  const itemId = selectedId;
+  clearSelection();
+  openCropDialog(itemId);
+}
+
 function cancel() {
   const element = itemElement(selectedId);
   clearSelection();
@@ -72,7 +77,9 @@ function updateBar(list) {
   if (!hasSelection()) return;
 
   itemElement(selectedId).setAttribute('aria-pressed', 'true');
-  byId('move-title').textContent = texts.moveTitle(list.items[selectedId].name);
+  const item = list.items[selectedId];
+  byId('move-title').textContent = texts.moveTitle(item.name);
+  byId('adjust-item').hidden = item.type !== 'image';
 
   const currentZone = zoneOf(list, selectedId);
   const zones = [...list.tiers, { id: UNRANKED, name: texts.unranked }];
@@ -90,6 +97,7 @@ function updateBar(list) {
 }
 
 export function initSelection() {
+  byId('adjust-item').addEventListener('click', adjustSelection);
   byId('delete-item').addEventListener('click', deleteSelection);
   byId('cancel-move').addEventListener('click', cancel);
   document.addEventListener('keydown', (event) => {
