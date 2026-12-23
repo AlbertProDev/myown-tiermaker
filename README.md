@@ -3,8 +3,8 @@
 A free and open source tier list web app, with no account and no ads.
 Everything stays in your browser.
 
-> **Work in progress.** So far: custom tiers, images (with optional framing), text items and drag and drop.
-> Lists are not saved yet: they disappear when you reload the page.
+> **Work in progress.** So far: custom tiers, images (with optional framing), text items, drag and drop,
+> automatic saving and several lists.
 
 ## Run it locally
 

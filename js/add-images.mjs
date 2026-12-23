@@ -5,16 +5,14 @@ import { IMAGE_TYPES, readImage } from './image-files.mjs';
 import { storeImage } from './image-store.mjs';
 import { UNRANKED, addItems, newImageItem } from './list.mjs';
 import { hideNotice, showNotice } from './notice.mjs';
+import { runInOrder } from './queue.mjs';
 import { change } from './store.mjs';
 import { texts } from './texts.mjs';
 
 const fileInput = byId('image-input');
 
-// Batches are handled one after the other, so that two of them never compete for memory.
-let lastBatch = Promise.resolve();
-
 function addImages(files, zone = UNRANKED) {
-  lastBatch = lastBatch.then(() => addBatch(files, zone));
+  runInOrder(() => addBatch(files, zone));
 }
 
 async function addBatch(files, zone) {
@@ -25,7 +23,7 @@ async function addBatch(files, zone) {
     try {
       const image = await readImage(file);
       const name = file.name.replace(/(.)\.[^.]+$/, '$1'); // without the extension
-      items.push(newImageItem(name, storeImage(image), image));
+      items.push(newImageItem(name, await storeImage(image), image));
     } catch {
       skipped.push(file.name);
     }

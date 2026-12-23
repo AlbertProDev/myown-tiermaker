@@ -35,6 +35,13 @@ document.addEventListener('click', (event) => {
   if (event.timeStamp - dragEndedAt < 50) event.stopPropagation();
 }, true);
 
+function finishDrag() {
+  dragEndedAt = performance.now();
+  // After a drop outside any zone, SortableJS ignores the next click. With touch, no click follows
+  // the drop, so it would ignore the user's next tap instead. This click uses up that rule.
+  document.dispatchEvent(new MouseEvent('click'));
+}
+
 // Makes the items of a zone draggable, including to other zones.
 export function makeItemsSortable(zoneElement) {
   return Sortable.create(zoneElement, {
@@ -45,7 +52,7 @@ export function makeItemsSortable(zoneElement) {
       if (from !== to || oldDraggableIndex !== newDraggableIndex) {
         change((list) => moveItem(list, item.dataset.itemId, to.dataset.zone, newDraggableIndex));
       }
-      dragEndedAt = performance.now();
+      finishDrag();
     },
   });
 }
@@ -59,7 +66,7 @@ export function makeTiersSortable(tiersElement) {
     handle: '.tier-label',
     onEnd({ item, newDraggableIndex }) {
       change((list) => moveTier(list, item.dataset.tierId, newDraggableIndex));
-      dragEndedAt = performance.now();
+      finishDrag();
     },
   });
 }

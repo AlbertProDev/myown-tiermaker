@@ -72,6 +72,7 @@ function cancel() {
 }
 
 function updateBar(list) {
+  if (!list.items[selectedId]) selectedId = null; // deleted from another tab
   bar.hidden = !hasSelection();
   app.classList.toggle('is-selecting', hasSelection());
   if (!hasSelection()) return;

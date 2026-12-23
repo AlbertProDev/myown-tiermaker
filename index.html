@@ -35,7 +35,15 @@
   <!-- The app's text comes from js/texts.mjs, through the data-text and data-label attributes. -->
   <div id="app" class="app" hidden>
     <header class="app-header">
-      <h1 data-text="appName"></h1>
+      <div class="app-bar">
+        <h1 data-text="appName"></h1>
+        <p id="save-status" class="save-status"></p>
+        <button id="retry-save" class="button" type="button" data-text="retrySave" hidden></button>
+      </div>
+      <div class="list-bar">
+        <input id="list-title" class="field list-title" type="text" maxlength="100" autocomplete="off" enterkeyhint="done" data-label="listTitle" data-placeholder="untitled">
+        <button id="open-lists" class="button" type="button" data-text="myLists"></button>
+      </div>
       <div class="display-options">
         <label class="labelled">
           <span data-text="tileShape"></span>
@@ -131,6 +139,28 @@
         <div class="button-row">
           <button id="crop-reset" class="button" type="button" data-text="reset"></button>
           <button class="button button-primary" type="submit" data-text="done"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="lists-dialog" class="dialog dialog-wide" aria-labelledby="lists-dialog-title" tabindex="-1">
+      <div class="dialog-content">
+        <h2 id="lists-dialog-title" data-text="myLists"></h2>
+        <button id="new-list" class="button button-primary" type="button" data-text="newList"></button>
+        <ul id="lists" class="lists"></ul>
+        <p id="storage-note" class="hint"></p>
+        <form method="dialog">
+          <button class="button" type="submit" data-text="close"></button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-message">
+      <form method="dialog" class="dialog-content">
+        <p id="confirm-message" class="confirm-message"></p>
+        <div class="button-row">
+          <button class="button" type="submit" value="cancel" data-text="cancel" autofocus></button>
+          <button id="confirm-action" class="button button-danger" type="submit" value="confirm"></button>
         </div>
       </form>
     </dialog>

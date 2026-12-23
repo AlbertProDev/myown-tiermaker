@@ -137,6 +137,38 @@ p {
 }
 
 .app-header h1 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.save-status {
+  margin-left: auto;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.save-status.is-error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.list-bar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.list-bar .button {
+  flex: none;
+}
+
+.list-title {
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -149,9 +181,16 @@ p {
 
 @media (min-width: 48rem) {
   .app-header {
-    display: flex;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
+  }
+
+  .app-bar {
+    grid-column: 1 / -1;
+  }
+
+  .list-bar {
+    max-width: 36rem;
   }
 
   .display-options .labelled {
@@ -528,6 +567,57 @@ button:disabled {
   display: grid;
   gap: 0.25rem;
   font-weight: 600;
+}
+
+/* --- My lists --- */
+
+.dialog-wide {
+  width: min(40rem, 100vw - 1.5rem);
+}
+
+.lists {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.list-open {
+  display: grid;
+  grid-column: 1 / -1;
+  min-width: 0;
+  text-align: left;
+}
+
+.list-open[aria-current] {
+  border-color: var(--focus);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+.list-open .hint {
+  font-weight: 400;
+}
+
+.list-name,
+.confirm-message {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .list-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .list-open {
+    grid-column: auto;
+  }
 }
 
 /* --- Adjust image --- */

@@ -1,10 +1,13 @@
 // Entry point of the app: connects the buttons on the page to changes in the list.
 
 import { initAddImages } from './add-images.mjs';
+import { initAutosave } from './autosave.mjs';
 import { initCropDialog } from './crop-dialog.mjs';
 import { initDisplayOptions } from './display-options.mjs';
 import { announce, byId, fillTexts } from './dom.mjs';
 import { addItems, addTier, newTextItem } from './list.mjs';
+import { openLastList } from './lists.mjs';
+import { initListsDialog } from './lists-dialog.mjs';
 import { initNotice } from './notice.mjs';
 import { hasSelection, initSelection, moveSelectionTo, toggleSelection } from './selection.mjs';
 import { change, getList, onChange } from './store.mjs';
@@ -22,6 +25,8 @@ initTierDialog();
 initCropDialog();
 initDisplayOptions();
 initNotice();
+initAutosave();
+initListsDialog();
 initAddImages();
 render(getList());
 
@@ -51,6 +56,8 @@ app.addEventListener('click', ({ target }) => {
   else if (settings) openTierDialog(settings.closest('.tier').dataset.tierId);
   else if (zone && hasSelection()) moveSelectionTo(zone.dataset.zone);
 });
+
+await openLastList();
 
 // Everything worked: replace the help message with the app.
 byId('startup-help').remove();

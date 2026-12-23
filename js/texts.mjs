@@ -4,6 +4,37 @@
 export const texts = {
   appName: 'MyOwn-TierMaker',
 
+  // Lists
+  listTitle: 'List title',
+  newListTitle: 'My tier list',
+  copyTitle: (title) => `${title} (copy)`,
+  untitled: 'Untitled list',
+  myLists: 'My lists',
+  newList: 'New list',
+  listDetails: (count, date) => {
+    const day = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    return `${count} ${count === 1 ? 'item' : 'items'}, changed ${day}`;
+  },
+  duplicate: 'Duplicate',
+  duplicateNamed: (title) => `Duplicate ${title}`,
+  deleteNamed: (title) => `Delete ${title}`,
+  deleteList: 'Delete list',
+  confirmDeleteList: (title) => `Delete “${title}” and its images? This cannot be undone.`,
+  listDuplicated: (title) => `${title} duplicated`,
+  listDeleted: (title) => `${title} deleted`,
+  listActionFailed: (reason) => `This did not work, and nothing was changed. If the current list shows “Not saved”, fix that first. (${reason})`,
+
+  // Saving
+  saving: 'Saving…',
+  saved: 'Saved in this browser',
+  notSaved: 'Not saved',
+  retrySave: 'Try again',
+  storageFull: 'Not saved: there is no space left for this site. Delete some images or lists, then try again.',
+  storageFailed: (reason) => `Not saved: the browser refused to store your list. Keep this page open and try again. (${reason})`,
+  loadFailed: (reason) => `Your saved lists could not be opened, so changes may not be saved. Reload the page to try again. If you are browsing privately, use a normal window. (${reason})`,
+  storageProtected: 'Your lists are stored on this device, in this browser only. The browser has agreed to keep them.',
+  storageNotProtected: 'Your lists are stored on this device, in this browser only. The browser may delete them if the device runs out of space.',
+
   // Tiers
   addTier: 'Add tier',
   newTierName: 'New',

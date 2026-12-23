@@ -82,7 +82,7 @@ function frameImage(imageElement, item, list) {
   applyPlacement(imageElement, placement);
   // The thumbnail would look blurry once enlarged.
   const url = placement.zoom > 1.5 ? originalUrl(item.imageId) : thumbnailUrl(item.imageId);
-  if (imageElement.src !== url) imageElement.src = url;
+  if (imageElement.getAttribute('src') !== url) imageElement.src = url;
 }
 
 function forgetRemoved(list) {

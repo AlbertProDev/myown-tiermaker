@@ -53,9 +53,8 @@ export function initTierDialog() {
   upButton.addEventListener('click', () => move(-1));
   downButton.addEventListener('click', () => move(1));
   byId('tier-delete').addEventListener('click', () => {
-    const { name } = findTier(getList(), tierId);
     change((list) => removeTier(list, tierId));
-    announce(texts.tierDeleted(name));
+    announce(texts.tierDeleted(nameInput.value));
     dialog.close();
   });
   closeOnOutsideClick(dialog);

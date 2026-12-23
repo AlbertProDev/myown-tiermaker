@@ -2,6 +2,7 @@
 //
 // Shape of a list:
 //   {
+//     id, title,
 //     tileShape: 'square', 'portrait' or 'landscape',
 //     imageFit:  'fill' or 'whole',
 //     tiers:     [{ id, name, color, items: [ids] }],
@@ -45,14 +46,21 @@ function insertAt(array, index, value) {
   return [...array.slice(0, index), value, ...array.slice(index)];
 }
 
-export function createList() {
+export function createList(title) {
   return {
+    id: newId(),
+    title,
     tileShape: 'square',
     imageFit: 'fill',
     tiers: ['S', 'A', 'B', 'C', 'D'].map((name, index) => newTier(name, DEFAULT_COLORS[index])),
     unranked: [],
     items: {},
   };
+}
+
+// The copy refers to the same image files, which are only stored once.
+export function copyList(list, title) {
+  return { ...list, id: newId(), title };
 }
 
 // --- Reading ---
@@ -72,7 +80,7 @@ export function imageItems(list) {
   return ids.map((id) => list.items[id]).filter((item) => item.type === 'image');
 }
 
-// --- Display options ---
+// --- Title and display options ---
 
 export function updateOptions(list, options) {
   return { ...list, ...options };
@@ -136,6 +144,7 @@ export function moveItem(list, itemId, zone, index = Infinity) {
 
 // Without a crop, the image goes back to the automatic framing.
 export function setCrop(list, itemId, crop) {
+  if (!list.items[itemId]) return list;
   const { crop: previous, ...item } = list.items[itemId];
   return { ...list, items: { ...list.items, [itemId]: crop ? { ...item, crop } : item } };
 }
